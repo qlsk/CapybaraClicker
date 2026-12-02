@@ -24,7 +24,11 @@ public class AutoClicker : MonoBehaviour
         // 때릴 카피바라가 없으면 아무것도 하지 않는다.
         if (_capybara == null)
         {
-            return;
+            _capybara = FindAnyObjectByType<Capybara>();
+            if (_capybara == null)
+            {
+                return;
+            }
         }
 
         // 지난 시간을 누적한다.
