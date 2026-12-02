@@ -97,6 +97,7 @@ Unity에서 더 지키는 것:
 
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다.
+- 매니저 스크립트(`GameManager`, `AttendanceManager` 등)는 `Assets/01.Scripts/Core/SingletonBehaviour.cs`의 `SingletonBehaviour<T>`를 상속해 만든다. 예: `public class GameManager : SingletonBehaviour<GameManager>`. 접근은 `GameManager.Instance`로 한다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
 
 ## 명령어
