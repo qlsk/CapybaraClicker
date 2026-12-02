@@ -73,3 +73,15 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Visual Studio newer solution format
+*.slnx
+
+# Rider user-specific settings
+*.DotSettings.user
+
+# Rider (JetBrains IDE) 설정 폴더
+.idea/
+
+# macOS Finder 생성 파일
+.DS_Store
