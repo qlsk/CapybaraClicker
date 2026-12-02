@@ -98,6 +98,7 @@ Unity에서 더 지키는 것:
 - 인스펙터로 내보낼 필드는 `[SerializeField] private _camelCase`로 쓴다. public 필드를 쓰지 않는다.
 - `Awake`, `Update` 같은 Unity 메서드에도 `private`을 적는다.
 - 매니저 스크립트(`GameManager`, `AttendanceManager` 등)는 `Assets/01.Scripts/Core/SingletonBehaviour.cs`의 `SingletonBehaviour<T>`를 상속해 만든다. 예: `public class GameManager : SingletonBehaviour<GameManager>`. 접근은 `GameManager.Instance`로 한다.
+- 매니저는 UI를 알지 못한다. 매니저 안에 `TextMeshProUGUI` 같은 UI 참조나 UI 갱신 코드를 두지 않는다. 값이 바뀌면 `event Action`(예: `OnCurrencyChanged`)만 발생시키고, UI 스크립트(`UI_Currency` 등)가 `OnEnable`에서 구독, `OnDisable`에서 해제한 뒤 매니저의 값을 읽어 화면을 갱신한다. `GameManager`와 `UI_Currency`가 이 구조다.
 - 코드에 한국어 주석을 단다. 클래스 위에 무엇을 하는 클래스인지 한 줄, 메서드 안에는 단계마다 한 줄을 적는다.
 
 ## 명령어
