@@ -122,16 +122,18 @@ pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전
 Conventional Commits 형식이며 본문이 필수다 (제목, 빈 줄, 본문 1줄 이상).
 
 ```
-<type>[(scope)][!]: <description>
+<type>[!]: <description>
 
 <detail>
 ```
+
+- scope(`feat(growth):`의 괄호 부분)는 쓰지 않는다. 훅은 허용하지만 이 저장소에서는 `type: description`만 쓴다.
 
 - 기본 타입: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
 - 게임 개발 타입: `gameplay`, `asset`, `level`, `balance`, `ui`, `audio`, `vfx`, `anim`, `content`
 
 ```
-feat(growth): 캐릭터 성장 기능 추가
+feat: 캐릭터 성장 기능 추가
 
 경험치 누적과 레벨업 시 능력치 증가를 구현합니다.
 ```
