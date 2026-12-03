@@ -67,6 +67,37 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   - Duck: 루트에 Sprite Renderer와 Animator
 - `--- UI ---` 오브젝트 자체에 EventSystem과 InputSystemUIInputModule이 붙어 있고, 그 아래에 HUD 프리팹이 있다.
 
+## 인게임 구조
+
+클릭(또는 오리의 자동 공격)이 `ClickInfo`가 되어 `Capybara.Hit`으로 들어가고, 골드 적립과 연출이 이어진다.
+
+```
+Clicker (--- Click ---)      ─┐ Pointer.current 누름 → Physics2D.OverlapPoint → Capybara
+AutoClicker (Duck)           ─┴ 일정 간격마다 Capybara를 직접 때림
+        │  ClickInfo(Damage, HitPosition, ClickType)
+        ▼
+Capybara.Hit(ClickInfo)
+        ├─ GameManager.AddGold → OnCurrencyChanged → UI_Currency가 화면 갱신
+        └─ FeedbackContainer.PlayAll → 자식의 모든 IFeedback.PlayFeedback
+```
+
+| 스크립트 | 위치 | 역할 |
+| --- | --- | --- |
+| `Clicker` | `InGame/Click` | 화면 누름을 월드 좌표로 바꿔 그 자리의 `Capybara`를 때린다. 대미지는 `ClickPower`, `ClickType.Manual` |
+| `AutoClicker` | `InGame/Click` | `_interval`마다 `Capybara`를 때린다. 대미지는 `AutoPower`, `ClickType.Auto` |
+| `Capybara` | `InGame/Capybara` | `Hit`에서 골드를 올리고 `FeedbackContainer`로 연출을 재생한다 |
+| `ClickInfo` | `Core/Click` | `Damage`, `HitPosition`, `ClickType`을 담은 읽기 전용 구조체. 클릭 정보는 이것으로만 넘긴다 |
+| `ClickType` | `Core/Click` | `Manual`(손 클릭), `Auto`(오리) |
+| `FeedbackContainer` | `InGame/Feedback` | 자식의 `IFeedback`을 `Awake`에서 모아 `PlayAll`로 한꺼번에 재생한다 |
+| `IFeedback` | `InGame/Feedback` | 연출 인터페이스. `PlayFeedback(ClickInfo)` 하나만 가진다 |
+| `GameManager` | `OutGame` | 골드·젬과 `ClickPower`·`AutoPower`를 들고 `OnCurrencyChanged`를 발생시킨다 |
+
+- 연출 종류: `ScaleFeedback`, `FlashFeedback`, `CameraShakeFeedback`, `SoundFeedback`, `DamageFloaterFeedback`, `ClickEffectFeedback`. 모두 `IFeedback`을 구현하며 `Capybara` 아래에 붙는다.
+- 새 연출은 `IFeedback`을 구현해 `Capybara` 자식에 붙이면 된다. `Capybara`와 `FeedbackContainer`는 고치지 않는다. 추가 절차는 `add-feedback` 스킬을 따른다.
+- `ClickEffectFeedback`은 `ClickType.Manual`일 때만 재생한다. 연출이 클릭 종류별로 달라야 하면 `ClickInfo.ClickType`으로 가른다.
+- `DamageFloaterFeedback`과 `ClickEffectFeedback`은 Lean Pool(`LeanPool.Spawn`/`Despawn`)로 프리팹을 재사용한다.
+- 클릭과 자동 공격은 `Capybara`만 안다. `Capybara`가 `Clicker`나 `AutoClicker`를 참조하지 않는다.
+
 ## UI
 
 - 제공 UI 프리팹과 자식 이름을 그대로 사용한다. 코드로 UI를 새로 만들지 않는다.
