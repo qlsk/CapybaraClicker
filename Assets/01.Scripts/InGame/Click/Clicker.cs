@@ -31,10 +31,11 @@ public class Clicker : MonoBehaviour
             return;
         }
 
-        // Collider2D에 카피바라가 붙어 있으면 때린다.
+        // Collider2D에 카피바라가 붙어 있으면 클릭 정보를 만들어 때린다.
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            capybara.Hit(GameManager.Instance.ClickPower);
+            ClickInfo clickInfo = new ClickInfo(GameManager.Instance.ClickPower, worldPosition, ClickType.Manul);
+            capybara.Hit(clickInfo);
         }
     }
 }

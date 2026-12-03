@@ -16,7 +16,7 @@ public class ScaleFeedback : MonoBehaviour, IFeedback
         _originalScale = transform.localScale;
     }
 
-    public void PlayFeedback()
+    public void PlayFeedback(ClickInfo _)
     {
         // 1. Punch
         transform.DOKill();
