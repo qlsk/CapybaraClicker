@@ -9,6 +9,7 @@ public class UI_Currency : MonoBehaviour
     private void OnEnable()
     {
         GameManager.Instance.OnCurrencyChanged += Refresh;
+        Refresh();
     }
 
     private void OnDisable()
