@@ -69,34 +69,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 인게임 구조
 
-클릭(또는 오리의 자동 공격)이 `ClickInfo`가 되어 `Capybara.Hit`으로 들어가고, 골드 적립과 연출이 이어진다.
-
-```
-Clicker (--- Click ---)      ─┐ Pointer.current 누름 → Physics2D.OverlapPoint → Capybara
-AutoClicker (Duck)           ─┴ 일정 간격마다 Capybara를 직접 때림
-        │  ClickInfo(Damage, HitPosition, ClickType)
-        ▼
-Capybara.Hit(ClickInfo)
-        ├─ GameManager.AddGold → OnCurrencyChanged → UI_Currency가 화면 갱신
-        └─ FeedbackContainer.PlayAll → 자식의 모든 IFeedback.PlayFeedback
-```
-
-| 스크립트 | 위치 | 역할 |
-| --- | --- | --- |
-| `Clicker` | `InGame/Click` | 화면 누름을 월드 좌표로 바꿔 그 자리의 `Capybara`를 때린다. 대미지는 `ClickPower`, `ClickType.Manual` |
-| `AutoClicker` | `InGame/Click` | `_interval`마다 `Capybara`를 때린다. 대미지는 `AutoPower`, `ClickType.Auto` |
-| `Capybara` | `InGame/Capybara` | `Hit`에서 골드를 올리고 `FeedbackContainer`로 연출을 재생한다 |
-| `ClickInfo` | `Core/Click` | `Damage`, `HitPosition`, `ClickType`을 담은 읽기 전용 구조체. 클릭 정보는 이것으로만 넘긴다 |
-| `ClickType` | `Core/Click` | `Manual`(손 클릭), `Auto`(오리) |
-| `FeedbackContainer` | `InGame/Feedback` | 자식의 `IFeedback`을 `Awake`에서 모아 `PlayAll`로 한꺼번에 재생한다 |
-| `IFeedback` | `InGame/Feedback` | 연출 인터페이스. `PlayFeedback(ClickInfo)` 하나만 가진다 |
-| `GameManager` | `OutGame` | 골드·젬과 `ClickPower`·`AutoPower`를 들고 `OnCurrencyChanged`를 발생시킨다 |
-
-- 연출 종류: `ScaleFeedback`, `FlashFeedback`, `CameraShakeFeedback`, `SoundFeedback`, `DamageFloaterFeedback`, `ClickEffectFeedback`. 모두 `IFeedback`을 구현하며 `Capybara` 아래에 붙는다.
-- 새 연출은 `IFeedback`을 구현해 `Capybara` 자식에 붙이면 된다. `Capybara`와 `FeedbackContainer`는 고치지 않는다. 추가 절차는 `add-feedback` 스킬을 따른다.
-- `ClickEffectFeedback`은 `ClickType.Manual`일 때만 재생한다. 연출이 클릭 종류별로 달라야 하면 `ClickInfo.ClickType`으로 가른다.
-- `DamageFloaterFeedback`과 `ClickEffectFeedback`은 Lean Pool(`LeanPool.Spawn`/`Despawn`)로 프리팹을 재사용한다.
-- 클릭과 자동 공격은 `Capybara`만 안다. `Capybara`가 `Clicker`나 `AutoClicker`를 참조하지 않는다.
+인게임 코드(`Assets/01_Script/Ingame`, `Assets/01_Script/UI`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
 
 ## UI
 
@@ -140,15 +113,7 @@ Unity에서 더 지키는 것:
 # 로컬 dotnet 도구(Husky.Net) 복원과 git 훅 등록 (clone 후 1회)
 dotnet tool restore
 dotnet husky install
-
-# 코드 스타일 검사 (pre-commit 훅과 같은 명령)
-dotnet format CapybaraClicker.sln --verify-no-changes --severity warn --include Assets/01.Scripts/
-
-# 코드 스타일 자동 수정
-dotnet format CapybaraClicker.sln --severity warn --include Assets/01.Scripts/
 ```
-
-pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전체를 검사한다.
 
 ## 커밋 메시지 (`.husky/commit-msg`)
 
@@ -177,3 +142,13 @@ feat: 캐릭터 성장 기능 추가
 - 요청받은 범위 밖의 파일을 고치지 않는다.
 - 과도하게 추상화하지 않는다. 지금 필요한 만큼만 쓰고, 요청에 없는 함수 분리·인터페이스·기반 클래스·헬퍼·`TryXxx(out …)` 패턴을 미리 만들지 않는다. "함수로 분리해 줘"처럼 범위가 정해지지 않은 요청은 함수 하나로 나누는 데서 멈추고, 더 나눌지는 묻는다.
 - 코드를 고친 뒤에는 Unity Console에 컴파일 오류가 없는지 확인한다.
+
+```sh
+# 코드 스타일 검사 (pre-commit 훅과 같은 명령)
+dotnet format CapybaraClicker.sln --verify-no-changes --severity warn --include Assets/01.Scripts/
+
+# 코드 스타일 자동 수정
+dotnet format CapybaraClicker.sln --severity warn --include Assets/01.Scripts/
+```
+
+pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전체를 검사한다.
