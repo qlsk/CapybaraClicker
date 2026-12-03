@@ -1,8 +1,9 @@
 using DG.Tweening;
+using Lean.Pool;
 using TMPro;
 using UnityEngine;
 
-// 대미지 숫자를 띄워 튀어나오게 하고, 위로 올리며 흐려지게 한 뒤 스스로 지우는 클래스
+// 대미지 숫자를 띄워 튀어나오게 하고, 위로 올리며 흐려지게 한 뒤 풀에 반납하는 클래스
 public class DamageFloater : MonoBehaviour
 {
     private static readonly Color ManualColor = Color.white;
@@ -44,14 +45,14 @@ public class DamageFloater : MonoBehaviour
         _damageText.color = color;
         transform.localScale = Vector3.one * (targetScale * _startScaleRatio);
 
-        // 5. 튀어나오기, 위로 오르기, 흐려지기를 한 Sequence로 묶고, 오브젝트가 먼저 사라지면 끊고, 끝나면 지우기
+        // 5. 튀어나오기, 위로 오르기, 흐려지기를 한 Sequence로 묶고, 오브젝트가 먼저 사라지면 끊고, 끝나면 풀에 반납하기
         float fadeDuration = Mathf.Max(0f, _riseDuration - _fadeStartTime);
         _sequence = DOTween.Sequence()
             .Insert(0f, transform.DOScale(targetScale, _popDuration).SetEase(Ease.OutBack))
             .Insert(0f, transform.DOMoveY(clickInfo.HitPosition.y + _riseDistance, _riseDuration))
             .Insert(_fadeStartTime, _damageText.DOFade(0f, fadeDuration))
             .SetLink(gameObject)
-            .OnComplete(() => Destroy(gameObject));
+            .OnComplete(() => LeanPool.Despawn(gameObject));
     }
 
     private void OnDestroy()

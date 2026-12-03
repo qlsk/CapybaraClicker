@@ -1,3 +1,4 @@
+using Lean.Pool;
 using UnityEngine;
 
 // 플레이어가 손으로 클릭한 위치에 이펙트를 만들어 재생하는 연출
@@ -22,11 +23,11 @@ public class ClickEffectFeedback : MonoBehaviour, IFeedback
         if (_effectPrefab == null || clickInfo.ClickType != ClickType.Manual)
             return;
 
-        // 2. 클릭한 위치에 이펙트를 만들고 재생한다
-        ParticleSystem effect = Instantiate(_effectPrefab, clickInfo.HitPosition, Quaternion.identity);
+        // 2. 풀에서 이펙트를 꺼내 클릭한 위치에서 재생한다
+        ParticleSystem effect = LeanPool.Spawn(_effectPrefab, clickInfo.HitPosition, Quaternion.identity);
         effect.Play();
 
-        // 3. 재생이 끝날 즈음 이펙트를 지운다
-        Destroy(effect.gameObject, _effectLifetime);
+        // 3. 재생이 끝날 즈음 이펙트를 풀에 반납한다
+        LeanPool.Despawn(effect, _effectLifetime);
     }
 }

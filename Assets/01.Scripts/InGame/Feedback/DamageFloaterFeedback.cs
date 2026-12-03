@@ -1,3 +1,4 @@
+using Lean.Pool;
 using UnityEngine;
 
 // 맞은 자리 근처에 랜덤한 오프셋을 주어 대미지 숫자를 띄우는 연출
@@ -26,8 +27,8 @@ public class DamageFloaterFeedback : MonoBehaviour, IFeedback
         Vector2 offset = new Vector2(Random.Range(-_offsetX, _offsetX), Random.Range(-_offsetY, _offsetY));
         ClickInfo offsetInfo = new ClickInfo(clickInfo.Damage, clickInfo.HitPosition + offset, clickInfo.ClickType);
 
-        // 2. 숫자 프리팹을 만들고 띄우기
-        DamageFloater floater = Instantiate(_damageFloaterPrefab);
+        // 2. 풀에서 숫자 프리팹을 꺼내 띄우기
+        DamageFloater floater = LeanPool.Spawn(_damageFloaterPrefab);
         floater.Show(offsetInfo);
     }
 }
