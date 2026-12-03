@@ -200,6 +200,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5172437073193110396, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
   m_PrefabInstance: {fileID: 1607795794}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &384668742 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8302042093286026722, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
+  m_PrefabInstance: {fileID: 1607795794}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &409217464
 GameObject:
   m_ObjectHideFlags: 0
@@ -739,6 +744,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3487d416fb0a6f541b4df42b7ace837a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Capybara
+  _visual: {fileID: 384668742}
+  _punchScale: 0.2
+  _punchDuration: 0.15
+  _punchVibrato: 5
+  _punchElasticity: 0.5
 --- !u!1001 &1736269687
 PrefabInstance:
   m_ObjectHideFlags: 0
