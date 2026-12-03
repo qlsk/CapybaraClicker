@@ -129,6 +129,7 @@ Conventional Commits 형식이며 본문이 필수다 (제목, 빈 줄, 본문 1
 <detail>
 ```
 
+- 변경이 많으면 한 번에 커밋하지 않고 의미 있는 작업 단위로 나눠 여러 커밋으로 만든다. 한 커밋에는 하나의 목적만 담고, 요청과 무관한 변경(씬·에셋의 자동 수정 등)은 섞지 않는다.
 - scope(`feat(growth):`의 괄호 부분)는 쓰지 않는다. 훅은 허용하지만 이 저장소에서는 `type: description`만 쓴다.
 
 - 기본 타입: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
