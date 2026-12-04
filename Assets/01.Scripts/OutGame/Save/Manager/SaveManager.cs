@@ -54,7 +54,7 @@ public class SaveManager : SingletonBehaviour<SaveManager>
         _isDirty = true;
     }
 
-    private void OnUpgradeChanged(Upgrade upgrade)
+    private void OnUpgradeChanged(IReadOnlyUpgrade upgrade)
     {
         // 어떤 업그레이드가 바뀌었든 저장할 것이 생겼다고 표시한다.
         MarkDirty();

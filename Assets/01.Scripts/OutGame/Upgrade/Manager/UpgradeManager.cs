@@ -10,7 +10,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
     private readonly IUpgradeRepository _repository = new PlayerPrefsUpgradeRepository();
 
-    public event Action<Upgrade> OnUpgradeChanged;
+    public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
     protected override void OnAwake()
     {
@@ -54,7 +54,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         }
     }
 
-    public Upgrade Get(UpgradeType type)
+    public IReadOnlyUpgrade Get(UpgradeType type)
     {
         // 종류에 맞는 업그레이드를 돌려준다.
         return _upgrades[type];

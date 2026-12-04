@@ -32,7 +32,7 @@ public class UI_UpgradeItem : MonoBehaviour
         Refresh(UpgradeManager.Instance.Get(_upgradeType));
     }
 
-    private void OnUpgradeChanged(Upgrade upgrade)
+    private void OnUpgradeChanged(IReadOnlyUpgrade upgrade)
     {
         // 이 줄의 종류가 아니면 다시 그리지 않는다.
         if (upgrade.Type != _upgradeType) return;
@@ -41,7 +41,7 @@ public class UI_UpgradeItem : MonoBehaviour
         Refresh(upgrade);
     }
 
-    private void Refresh(Upgrade upgrade)
+    private void Refresh(IReadOnlyUpgrade upgrade)
     {
         _levelText.text = $"Lv.{upgrade.Level}";
 
