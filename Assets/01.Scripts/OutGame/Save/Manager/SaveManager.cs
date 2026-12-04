@@ -12,7 +12,7 @@ public class SaveManager : SingletonBehaviour<SaveManager>
     {
         // 재화나 업그레이드가 바뀌면 저장할 것이 생겼다고 표시한다.
         CurrencyManager.Instance.OnCurrencyChanged += MarkDirty;
-        UpgradeManager.Instance.OnUpgradeChanged += MarkDirty;
+        UpgradeManager.Instance.OnUpgradeChanged += OnUpgradeChanged;
     }
 
     private void OnDisable()
@@ -22,7 +22,7 @@ public class SaveManager : SingletonBehaviour<SaveManager>
         if (currencyManager != null) currencyManager.OnCurrencyChanged -= MarkDirty;
 
         UpgradeManager upgradeManager = UpgradeManager.Instance;
-        if (upgradeManager != null) upgradeManager.OnUpgradeChanged -= MarkDirty;
+        if (upgradeManager != null) upgradeManager.OnUpgradeChanged -= OnUpgradeChanged;
     }
 
     private void Update()
@@ -52,6 +52,12 @@ public class SaveManager : SingletonBehaviour<SaveManager>
     {
         // 다음 저장 시점에 저장하도록 표시만 한다.
         _isDirty = true;
+    }
+
+    private void OnUpgradeChanged(Upgrade upgrade)
+    {
+        // 어떤 업그레이드가 바뀌었든 저장할 것이 생겼다고 표시한다.
+        MarkDirty();
     }
 
     private void SaveIfDirty()

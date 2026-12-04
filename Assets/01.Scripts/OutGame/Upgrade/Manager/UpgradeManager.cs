@@ -10,7 +10,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
     private readonly IUpgradeRepository _repository = new PlayerPrefsUpgradeRepository();
 
-    public event Action OnUpgradeChanged;
+    public event Action<Upgrade> OnUpgradeChanged;
 
     protected override void OnAwake()
     {
@@ -47,8 +47,11 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
                 $"업그레이드 테이블에는 종류마다 한 줄씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
         }
 
-        // 먼저 구독한 UI가 불러온 값으로 다시 그리도록 알린다.
-        OnUpgradeChanged?.Invoke();
+        // 먼저 구독한 UI가 불러온 값으로 다시 그리도록 업그레이드마다 알린다.
+        foreach (Upgrade upgrade in _upgrades.Values)
+        {
+            OnUpgradeChanged?.Invoke(upgrade);
+        }
     }
 
     public Upgrade Get(UpgradeType type)
@@ -62,8 +65,8 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         // 최대 레벨이라 오르지 않았으면 알리지 않는다.
         if (!_upgrades[type].TryLevelUp()) return false;
 
-        // 레벨이 올랐음을 알린다.
-        OnUpgradeChanged?.Invoke();
+        // 레벨이 오른 업그레이드를 알린다.
+        OnUpgradeChanged?.Invoke(_upgrades[type]);
         return true;
     }
 
