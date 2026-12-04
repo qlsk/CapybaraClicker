@@ -69,7 +69,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 인게임 구조
 
-인게임 코드(`Assets/01_Script/Ingame`, `Assets/01_Script/UI`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
+인게임 코드(`Assets/01.Scripts/InGame`)를 만들거나 고치기 전에 `.claude/rules/ingame.md`를 읽고 따른다.
 
 ## UI
 
@@ -153,3 +153,7 @@ dotnet format CapybaraClicker.sln --severity warn --include Assets/01.Scripts/
 ```
 
 pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전체를 검사한다.
+
+## 아웃게임 구조
+
+아웃게임 코드(`Assets/01.Scripts/OutGame`, `Assets/01.Scripts/UI`)를 만들거나 고치기 전에 `.claude/rules/outgame.md`를 읽고 따른다.
