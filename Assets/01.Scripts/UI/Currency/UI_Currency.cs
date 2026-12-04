@@ -23,7 +23,7 @@ public class UI_Currency : MonoBehaviour
     public void Refresh()
     {
         // 골드와 젬 잔액을 읽어 글자로 바꾼다.
-        _goldText.text = CurrencyManager.Instance.Gold.ToFormattedString();
-        _gemText.text = CurrencyManager.Instance.Gem.ToFormattedString();
+        _goldText.text = CurrencyManager.Instance.Get(CurrencyType.Gold).ToFormattedString();
+        _gemText.text = CurrencyManager.Instance.Get(CurrencyType.Gem).ToFormattedString();
     }
 }

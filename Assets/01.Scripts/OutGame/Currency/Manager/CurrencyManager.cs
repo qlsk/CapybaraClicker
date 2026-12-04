@@ -1,51 +1,37 @@
 using System;
 using UnityEngine;
 
+public enum CurrencyType
+{
+    Gold,
+    Gem,
+
+    Count
+}
+
 // 골드와 젬 잔액을 들고 늘리거나 줄이는 재화 매니저.
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
+    private readonly double[] _balances = new double[(int)CurrencyType.Count];
+    public double Get(CurrencyType type) => _balances[(int)type];
+
     public event Action OnCurrencyChanged;
 
-    private double _gold;
-    private double _gem;
-
-    public double Gold => _gold;
-    public double Gem => _gem;
-
-    public void AddGold(double amount)
+    public void Add(CurrencyType type, double amount)
     {
-        // 골드를 늘린다.
-        _gold += amount;
+        // 재화(type)를 늘린다.
+        _balances[(int)type] += amount;
         OnCurrencyChanged?.Invoke();
-        Debug.Log($"Gold: {_gold}");
+        Debug.Log($"{type}: {_balances[(int)type]}");
     }
 
-    public void AddGem(double amount)
-    {
-        // 젬을 늘린다.
-        _gem += amount;
-        OnCurrencyChanged?.Invoke();
-        Debug.Log($"Gem: {_gem}");
-    }
-
-    public bool TrySpendGold(double amount)
+    public bool TrySpend(CurrencyType type, double amount)
     {
         // 잔액이 모자라면 빼지 않는다.
-        if (_gold < amount) return false;
+        if (_balances[(int)type] < amount) return false;
 
         // 골드를 줄이고 바뀌었음을 알린다.
-        _gold -= amount;
-        OnCurrencyChanged?.Invoke();
-        return true;
-    }
-
-    public bool TrySpendGem(double amount)
-    {
-        // 잔액이 모자라면 빼지 않는다.
-        if (_gem < amount) return false;
-
-        // 젬을 줄이고 바뀌었음을 알린다.
-        _gem -= amount;
+        _balances[(int)type] -= amount;
         OnCurrencyChanged?.Invoke();
         return true;
     }
