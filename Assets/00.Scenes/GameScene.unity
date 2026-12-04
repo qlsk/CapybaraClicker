@@ -141,7 +141,7 @@ MonoBehaviour:
   _nameText: {fileID: 1842192967}
   _descriptionText: {fileID: 888505772}
   _costText: {fileID: 2133121187}
-  _upgradeButton: {fileID: 860466171}
+  _buyButton: {fileID: 860466171}
 --- !u!1001 &30089895
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -334,7 +334,7 @@ MonoBehaviour:
   _nameText: {fileID: 183861703}
   _descriptionText: {fileID: 777060475}
   _costText: {fileID: 480711924}
-  _upgradeButton: {fileID: 1339806672}
+  _buyButton: {fileID: 1339806672}
 --- !u!1 &370872412 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7467052818995569078, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
@@ -357,7 +357,7 @@ MonoBehaviour:
   _nameText: {fileID: 289514861}
   _descriptionText: {fileID: 1022596896}
   _costText: {fileID: 1619636947}
-  _upgradeButton: {fileID: 450836407}
+  _buyButton: {fileID: 116806535}
 --- !u!1 &384668741 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 97251819901635903, guid: 4ced09bd9296043bdb27a59093ee7ae1, type: 3}
@@ -737,7 +737,7 @@ MonoBehaviour:
   _nameText: {fileID: 1750111555}
   _descriptionText: {fileID: 273156852}
   _costText: {fileID: 776652105}
-  _upgradeButton: {fileID: 116806535}
+  _buyButton: {fileID: 450836407}
 --- !u!114 &754251395 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8782942177595095465, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
@@ -1013,7 +1013,7 @@ MonoBehaviour:
   _nameText: {fileID: 1347494035}
   _descriptionText: {fileID: 605402914}
   _costText: {fileID: 891826946}
-  _upgradeButton: {fileID: 1791149014}
+  _buyButton: {fileID: 1791149014}
 --- !u!1 &1473374382
 GameObject:
   m_ObjectHideFlags: 0
