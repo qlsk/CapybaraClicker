@@ -1,15 +1,13 @@
 using System;
 using UnityEngine;
 
-
-
 // 골드와 젬 잔액을 들고 늘리거나 줄이는 재화 매니저.
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
 {
-    private readonly double[] _balances = new double[(int)CurrencyType.Count];
+    private readonly Currency[] _balances = new Currency[(int)CurrencyType.Count];
     private readonly ICurrencyRepository _repository = new PlayerPrefsCurrencyRepository();
 
-    public double Get(CurrencyType type) => _balances[(int)type];
+    public Currency Get(CurrencyType type) => _balances[(int)type];
 
     public event Action OnCurrencyChanged;
 
@@ -25,23 +23,25 @@ public class CurrencyManager : SingletonBehaviour<CurrencyManager>
         OnCurrencyChanged?.Invoke();
     }
 
-    public void Add(CurrencyType type, double amount)
+    public void Add(Currency amount)
     {
-        // 재화(type)를 늘리고 저장한 뒤 바뀌었음을 알린다.
-        _balances[(int)type] += amount;
-        _repository.Save(type, _balances[(int)type]);
+        // 같은 종류의 잔액에 더하고 저장한 뒤 바뀌었음을 알린다.
+        int index = (int)amount.Type;
+        _balances[index] += amount;
+        _repository.Save(_balances[index]);
         OnCurrencyChanged?.Invoke();
-        Debug.Log($"{type}: {_balances[(int)type]}");
+        Debug.Log($"{amount.Type}: {_balances[index]}");
     }
 
-    public bool TrySpend(CurrencyType type, double amount)
+    public bool TrySpend(Currency cost)
     {
         // 잔액이 모자라면 빼지 않는다.
-        if (_balances[(int)type] < amount) return false;
+        int index = (int)cost.Type;
+        if (_balances[index] < cost) return false;
 
         // 재화를 줄이고 저장한 뒤 바뀌었음을 알린다.
-        _balances[(int)type] -= amount;
-        _repository.Save(type, _balances[(int)type]);
+        _balances[index] -= cost;
+        _repository.Save(_balances[index]);
         OnCurrencyChanged?.Invoke();
         return true;
     }
