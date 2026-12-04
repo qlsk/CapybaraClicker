@@ -8,6 +8,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     [SerializeField] private UpgradeSpecTableSO _specTable;
 
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
+    private readonly IUpgradeRepository _repository = new PlayerPrefsUpgradeRepository();
 
     public event Action OnUpgradeChanged;
 
@@ -19,7 +20,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             throw new InvalidOperationException($"{nameof(UpgradeManager)}에 업그레이드 테이블이 연결되지 않았습니다.");
         }
 
-        // 테이블의 줄마다 레벨 0의 Upgrade를 만들고, 이미 있는 종류면 겹친 것으로 적어 둔다.
+        // 테이블의 줄마다 저장된 레벨로 Upgrade를 불러오고, 이미 있는 종류면 겹친 것으로 적어 둔다.
         List<UpgradeType> duplicated = new List<UpgradeType>();
         foreach (UpgradeSpec spec in _specTable.Specs)
         {
@@ -29,7 +30,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
                 continue;
             }
 
-            _upgrades.Add(spec.Type, new Upgrade(spec, 0));
+            _upgrades.Add(spec.Type, _repository.Load(spec));
         }
 
         // 테이블에 없는 종류를 빠진 것으로 적어 둔다.
@@ -45,6 +46,9 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             throw new InvalidOperationException(
                 $"업그레이드 테이블에는 종류마다 한 줄씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
         }
+
+        // 먼저 구독한 UI가 불러온 값으로 다시 그리도록 알린다.
+        OnUpgradeChanged?.Invoke();
     }
 
     public Upgrade Get(UpgradeType type)
@@ -61,5 +65,14 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         // 레벨이 올랐음을 알린다.
         OnUpgradeChanged?.Invoke();
         return true;
+    }
+
+    public void Save()
+    {
+        // 모든 업그레이드의 레벨을 저장소에 쓴다. 언제 부를지는 SaveManager가 정한다.
+        foreach (Upgrade upgrade in _upgrades.Values)
+        {
+            _repository.Save(upgrade);
+        }
     }
 }

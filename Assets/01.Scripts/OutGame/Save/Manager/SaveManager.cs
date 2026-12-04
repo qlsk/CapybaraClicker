@@ -10,15 +10,19 @@ public class SaveManager : SingletonBehaviour<SaveManager>
 
     private void OnEnable()
     {
-        // 재화가 바뀌면 저장할 것이 생겼다고 표시한다.
+        // 재화나 업그레이드가 바뀌면 저장할 것이 생겼다고 표시한다.
         CurrencyManager.Instance.OnCurrencyChanged += MarkDirty;
+        UpgradeManager.Instance.OnUpgradeChanged += MarkDirty;
     }
 
     private void OnDisable()
     {
-        // 종료 중에는 CurrencyManager가 먼저 파괴됐을 수 있으므로 있을 때만 해제한다.
+        // 종료 중에는 다른 매니저가 먼저 파괴됐을 수 있으므로 있을 때만 해제한다.
         CurrencyManager currencyManager = CurrencyManager.Instance;
         if (currencyManager != null) currencyManager.OnCurrencyChanged -= MarkDirty;
+
+        UpgradeManager upgradeManager = UpgradeManager.Instance;
+        if (upgradeManager != null) upgradeManager.OnUpgradeChanged -= MarkDirty;
     }
 
     private void Update()
@@ -57,6 +61,7 @@ public class SaveManager : SingletonBehaviour<SaveManager>
 
         // 각 매니저에게 저장을 맡기고 표시를 끈다.
         CurrencyManager.Instance.Save();
+        UpgradeManager.Instance.Save();
         _isDirty = false;
     }
 }
