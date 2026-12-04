@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// 업그레이드 기획 테이블로 종류마다 Upgrade를 만들어 들고, 레벨을 올리는 매니저.
+public class UpgradeManager : SingletonBehaviour<UpgradeManager>
+{
+    [SerializeField] private UpgradeSpecTableSO _specTable;
+
+    private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
+
+    public event Action OnUpgradeChanged;
+
+    protected override void OnAwake()
+    {
+        // 테이블이 연결되지 않았으면 만들 수 없다.
+        if (_specTable == null)
+        {
+            throw new InvalidOperationException($"{nameof(UpgradeManager)}에 업그레이드 테이블이 연결되지 않았습니다.");
+        }
+
+        // 테이블의 줄마다 레벨 0의 Upgrade를 만들고, 이미 있는 종류면 겹친 것으로 적어 둔다.
+        List<UpgradeType> duplicated = new List<UpgradeType>();
+        foreach (UpgradeSpec spec in _specTable.Specs)
+        {
+            if (_upgrades.ContainsKey(spec.Type))
+            {
+                duplicated.Add(spec.Type);
+                continue;
+            }
+
+            _upgrades.Add(spec.Type, new Upgrade(spec, 0));
+        }
+
+        // 테이블에 없는 종류를 빠진 것으로 적어 둔다.
+        List<UpgradeType> missing = new List<UpgradeType>();
+        foreach (UpgradeType type in Enum.GetValues(typeof(UpgradeType)))
+        {
+            if (!_upgrades.ContainsKey(type)) missing.Add(type);
+        }
+
+        // 빠지거나 겹친 종류가 있으면 무엇인지 적어 알린다.
+        if (missing.Count > 0 || duplicated.Count > 0)
+        {
+            throw new InvalidOperationException(
+                $"업그레이드 테이블에는 종류마다 한 줄씩 있어야 합니다. 빠진 종류: [{string.Join(", ", missing)}], 겹친 종류: [{string.Join(", ", duplicated)}]");
+        }
+    }
+
+    public Upgrade Get(UpgradeType type)
+    {
+        // 종류에 맞는 업그레이드를 돌려준다.
+        return _upgrades[type];
+    }
+
+    public bool TryLevelUp(UpgradeType type)
+    {
+        // 최대 레벨이라 오르지 않았으면 알리지 않는다.
+        if (!_upgrades[type].TryLevelUp()) return false;
+
+        // 레벨이 올랐음을 알린다.
+        OnUpgradeChanged?.Invoke();
+        return true;
+    }
+}
