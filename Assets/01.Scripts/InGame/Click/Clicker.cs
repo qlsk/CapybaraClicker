@@ -34,7 +34,7 @@ public class Clicker : MonoBehaviour
         // Collider2D에 카피바라가 붙어 있으면 클릭 정보를 만들어 때린다.
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            ClickInfo clickInfo = new ClickInfo(GameManager.Instance.ClickPower, worldPosition, ClickType.Manual);
+            ClickInfo clickInfo = new ClickInfo(UpgradeManager.Instance.ClickPower, worldPosition, ClickType.Manual);
             capybara.Hit(clickInfo);
         }
     }
