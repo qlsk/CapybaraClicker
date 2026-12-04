@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 
+// 상단 골드·젬 칸에 CurrencyManager의 잔액을 표시한다.
 public class UI_Currency : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _goldText;
@@ -8,18 +9,21 @@ public class UI_Currency : MonoBehaviour
 
     private void OnEnable()
     {
-        GameManager.Instance.OnCurrencyChanged += Refresh;
+        // 재화가 바뀔 때마다 다시 그리도록 구독하고 지금 값을 바로 표시한다.
+        CurrencyManager.Instance.OnCurrencyChanged += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
-        GameManager.Instance.OnCurrencyChanged -= Refresh;
+        // 구독을 해제한다.
+        CurrencyManager.Instance.OnCurrencyChanged -= Refresh;
     }
 
     public void Refresh()
     {
-        _goldText.text = GameManager.Instance.Gold.ToFormattedString();
-        _gemText.text = GameManager.Instance.Gem.ToFormattedString();
+        // 골드와 젬 잔액을 읽어 글자로 바꾼다.
+        _goldText.text = CurrencyManager.Instance.Gold.ToFormattedString();
+        _gemText.text = CurrencyManager.Instance.Gem.ToFormattedString();
     }
 }

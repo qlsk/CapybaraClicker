@@ -14,7 +14,7 @@ public class Capybara : MonoBehaviour
     {
         Debug.Log($"카피바라를 때렸다! 대미지: {clickInfo.Damage}");
 
-        GameManager.Instance.AddGold(clickInfo.Damage);
+        CurrencyManager.Instance.AddGold(clickInfo.Damage);
         _feedbackContainer.PlayAll(clickInfo);
     }
 }
