@@ -1,0 +1,62 @@
+using UnityEngine;
+
+// 게임 데이터를 언제 저장할지 정하는 매니저. 바뀐 것이 있으면 일정 간격마다, 그리고 앱이 백그라운드로 가거나 꺼질 때 저장한다.
+public class SaveManager : SingletonBehaviour<SaveManager>
+{
+    private const float SaveInterval = 5f;
+
+    private bool _isDirty;
+    private float _saveTimer;
+
+    private void OnEnable()
+    {
+        // 재화가 바뀌면 저장할 것이 생겼다고 표시한다.
+        CurrencyManager.Instance.OnCurrencyChanged += MarkDirty;
+    }
+
+    private void OnDisable()
+    {
+        // 종료 중에는 CurrencyManager가 먼저 파괴됐을 수 있으므로 있을 때만 해제한다.
+        CurrencyManager currencyManager = CurrencyManager.Instance;
+        if (currencyManager != null) currencyManager.OnCurrencyChanged -= MarkDirty;
+    }
+
+    private void Update()
+    {
+        // 저장 간격이 지날 때까지 기다린다. 일시 정지 중에도 흐르도록 unscaled 시간을 쓴다.
+        _saveTimer += Time.unscaledDeltaTime;
+        if (_saveTimer < SaveInterval) return;
+
+        // 간격이 지나면 바뀐 것이 있을 때만 저장한다.
+        _saveTimer = 0;
+        SaveIfDirty();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        // 모바일에서 백그라운드로 갈 때 저장한다. 강제 종료 전 마지막으로 확실히 불리는 시점이다.
+        if (paused) SaveIfDirty();
+    }
+
+    private void OnApplicationQuit()
+    {
+        // 정상 종료할 때 남은 변경을 저장한다.
+        SaveIfDirty();
+    }
+
+    private void MarkDirty()
+    {
+        // 다음 저장 시점에 저장하도록 표시만 한다.
+        _isDirty = true;
+    }
+
+    private void SaveIfDirty()
+    {
+        // 바뀐 것이 없으면 저장하지 않는다.
+        if (!_isDirty) return;
+
+        // 각 매니저에게 저장을 맡기고 표시를 끈다.
+        CurrencyManager.Instance.Save();
+        _isDirty = false;
+    }
+}
