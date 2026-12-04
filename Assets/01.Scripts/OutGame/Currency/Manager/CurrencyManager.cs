@@ -1,13 +1,7 @@
 using System;
 using UnityEngine;
 
-public enum CurrencyType
-{
-    Gold,
-    Gem,
 
-    Count
-}
 
 // 골드와 젬 잔액을 들고 늘리거나 줄이는 재화 매니저.
 public class CurrencyManager : SingletonBehaviour<CurrencyManager>
