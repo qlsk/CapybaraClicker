@@ -12,6 +12,18 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
+    // 클릭 파워: (1 + 귤 간식) × (1 + 온천 힐링 / 100) × (1 + 황금 카피바라 / 100). 읽을 때마다 계산한다.
+    public double ClickPower =>
+        (1 + _upgrades[UpgradeType.ClickFlat].Effect)
+        * (1 + _upgrades[UpgradeType.ClickPercent].Effect / 100)
+        * (1 + _upgrades[UpgradeType.AllPercent].Effect / 100);
+
+    // 자동 파워: (1 + 오리 친구) × (1 + 카피바라 모자 / 100) × (1 + 황금 카피바라 / 100). 읽을 때마다 계산한다.
+    public double AutoPower =>
+        (1 + _upgrades[UpgradeType.AutoFlat].Effect)
+        * (1 + _upgrades[UpgradeType.AutoPercent].Effect / 100)
+        * (1 + _upgrades[UpgradeType.AllPercent].Effect / 100);
+
     protected override void OnAwake()
     {
         // 테이블이 연결되지 않았으면 만들 수 없다.
