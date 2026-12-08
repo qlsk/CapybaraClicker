@@ -27,8 +27,15 @@ public class UI_AttendancePopup : MonoBehaviour
     private const float CloseDuration = 0.2f;
     private const float HiddenScale = 0.8f;
 
+    // 받을 수 있을 때와 받은 뒤의 안내 문구.
+    private const string ReadyMessage = "오늘 출석 보상을 받으세요.";
+    private const string ClaimedMessage = "오늘 보상을 받았어요. 내일 또 오세요!";
+
     private readonly ClaimAttendanceUseCase _claimUseCase = new ClaimAttendanceUseCase();
     private Sequence _tween;
+
+    // 방금 받았는지. 저장하지 않는 화면 상태이며, Confetti는 이 값이 켜져 있을 때만 보인다.
+    private bool _justClaimed;
 
     private void Awake()
     {
@@ -62,6 +69,9 @@ public class UI_AttendancePopup : MonoBehaviour
         _tween?.Kill();
         _canvasGroup.interactable = true;
 
+        // 창을 닫으면 방금 받음 상태를 끈다.
+        _justClaimed = false;
+
         // 구독을 해제한다. 매니저가 먼저 사라졌으면 건너뛴다.
         if (AttendanceManager.Instance != null)
         {
@@ -71,8 +81,12 @@ public class UI_AttendancePopup : MonoBehaviour
 
     private void OnClaimButtonClicked()
     {
-        // 오늘 보상을 받는다. 화면은 출석 변경 알림으로 다시 그린다.
-        _claimUseCase.Execute();
+        // 오늘 보상을 받는다. 받지 못했으면 방금 받음 상태를 바꾸지 않는다.
+        if (!_claimUseCase.Execute()) return;
+
+        // 방금 받음 상태를 켜고, Confetti가 보이도록 다시 그린다.
+        _justClaimed = true;
+        Refresh();
     }
 
     private void Refresh()
@@ -84,23 +98,26 @@ public class UI_AttendancePopup : MonoBehaviour
         // 오늘 받을 수 있는지 구한다.
         bool canClaim = _claimUseCase.CanExecute();
 
-        // 칸마다 그 일차의 보상, 재화 아이콘, 받은 표시를 채운다. 1번 칸이 1일차이고, 받은 칸 수보다 앞의 칸이 받은 칸이다.
+        // 칸마다 그 일차의 보상, 재화 아이콘, 받은 표시와 오늘 칸 표시를 채운다. 1번 칸이 1일차이고, 받은 칸 수보다 앞의 칸이 받은 칸이다.
+        // 받을 수 있으면 받은 칸 수번째 인덱스의 칸이 오늘 칸이다.
         for (int i = 0; i < _slots.Length; i++)
         {
             AttendanceReward reward = manager.GetReward(i + 1);
-            _slots[i].Show(reward, GetIcon(reward.Type), i < claimedCount);
+            _slots[i].Show(reward, GetIcon(reward.Type), i < claimedCount, canClaim && i == claimedCount);
         }
 
         // 받을 수 있을 때만 받기 버튼을 켜고 안내 문구를 바꾼다.
         _claimButton.interactable = canClaim;
-        _messageText.text = canClaim ? "오늘 출석 보상을 받으세요." : "내일 다시 와 주세요.";
+        _messageText.text = canClaim ? ReadyMessage : ClaimedMessage;
 
-        // 수령 연출을 모두 끈다.
-        _readyGlow.SetActive(false);
-        _fxGlow.SetActive(false);
-        _fxRays.SetActive(false);
-        _fxSparkle.SetActive(false);
-        _confetti.SetActive(false);
+        // 받을 수 있을 때만 창의 반짝임 연출을 켠다.
+        _readyGlow.SetActive(canClaim);
+        _fxGlow.SetActive(canClaim);
+        _fxRays.SetActive(canClaim);
+        _fxSparkle.SetActive(canClaim);
+
+        // 방금 받았을 때만 Confetti를 켠다.
+        _confetti.SetActive(_justClaimed);
     }
 
     private void OnCloseButtonClicked()
