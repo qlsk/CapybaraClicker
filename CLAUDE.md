@@ -35,6 +35,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 파일 자리
 
 `Assets/` 최상위 폴더는 번호 접두사 규칙을 따른다. 새 에셋은 맞는 번호 폴더에 두고, 인게임 에셋은 그 아래 `Ingame/`에 둔다.
+새 오브젝트는 맞는 묶음 아래에 둔다. 단, 씬이 바뀌어도 남는 `AccountManager`는 `DontDestroyOnLoad`를 쓰므로 `LoginScene`의 루트에 둔다.
 
 | 폴더 | 용도 |
 | --- | --- |
