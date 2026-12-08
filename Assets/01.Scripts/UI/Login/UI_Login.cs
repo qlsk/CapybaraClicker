@@ -28,30 +28,76 @@ public class UI_Login : MonoBehaviour
     // 가입과 로그인을 한 번에 처리하는 유스케이스.
     private readonly LogInOrRegisterUseCase _logInOrRegisterUseCase = new LogInOrRegisterUseCase();
 
+    // 입력하는 동안 틀린 곳을 알려 줄 이메일·비밀번호 명세.
+    private readonly ISpecification<string> _emailSpecification = new EmailSpecification();
+    private readonly ISpecification<string> _passwordSpecification = new PasswordSpecification();
+
     private void Start()
     {
-        // 처음에는 안내 글을 비워 둔다.
-        _messageText.text = string.Empty;
+        // 처음 상태(빈 칸)로 안내 글과 로그인 버튼을 맞춘다.
+        RefreshInputState();
 
         // 로그인 버튼 누름을 구독한다.
         _loginButton.onClick.AddListener(OnLoginButtonClicked);
+
+        // 두 칸의 글자가 바뀔 때마다 안내 글과 버튼을 다시 맞추도록 구독한다.
+        _emailInput.onValueChanged.AddListener(OnInputChanged);
+        _passwordInput.onValueChanged.AddListener(OnInputChanged);
     }
 
     private void OnDestroy()
     {
-        if (_loginButton == null)
+        // 로그인 버튼 누름 구독을 해제한다.
+        if (_loginButton != null)
         {
-            return;
+            _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
         }
 
-        // 로그인 버튼 누름 구독을 해제한다.
-        _loginButton.onClick.RemoveListener(OnLoginButtonClicked);
+        // 두 칸의 글자 변경 구독을 해제한다.
+        if (_emailInput != null)
+        {
+            _emailInput.onValueChanged.RemoveListener(OnInputChanged);
+        }
+
+        if (_passwordInput != null)
+        {
+            _passwordInput.onValueChanged.RemoveListener(OnInputChanged);
+        }
+    }
+
+    private void OnInputChanged(string value)
+    {
+        // 글자가 바뀌면 안내 글과 버튼을 다시 맞춘다.
+        RefreshInputState();
+    }
+
+    private void RefreshInputState()
+    {
+        string email = _emailInput.text;
+        string password = _passwordInput.text;
+
+        // 글자를 친 칸만 명세에 물어, 틀린 칸의 안내문을 보여 준다(이메일을 먼저 알린다).
+        if (!string.IsNullOrEmpty(email) && !_emailSpecification.IsSatisfiedBy(email))
+        {
+            _messageText.text = _emailSpecification.ErrorMessage;
+        }
+        else if (!string.IsNullOrEmpty(password) && !_passwordSpecification.IsSatisfiedBy(password))
+        {
+            _messageText.text = _passwordSpecification.ErrorMessage;
+        }
+        else
+        {
+            _messageText.text = string.Empty;
+        }
+
+        // 불러오는 중이 아니고 유스케이스가 할 수 있다고 할 때만 버튼을 누를 수 있게 한다.
+        _loginButton.interactable = !_isLoading && _logInOrRegisterUseCase.CanExecute(email, password);
     }
 
     private void OnLoginButtonClicked()
     {
-        // 이미 GameScene을 불러오는 중이면 아무것도 하지 않는다.
-        if (_isLoading)
+        // 불러오는 중이거나 입력이 규칙에 맞지 않으면 아무것도 하지 않는다.
+        if (_isLoading || !_logInOrRegisterUseCase.CanExecute(_emailInput.text, _passwordInput.text))
         {
             return;
         }
