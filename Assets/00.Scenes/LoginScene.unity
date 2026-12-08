@@ -557,6 +557,10 @@ MonoBehaviour:
   _passwordInput: {fileID: 609516989}
   _messageText: {fileID: 609516991}
   _loginButton: {fileID: 609516988}
+  _loginPanel: {fileID: 1569582867}
+  _loadingPanel: {fileID: 1246981474}
+  _progressSlider: {fileID: 1134408701}
+  _progressText: {fileID: 1889021544}
 --- !u!114 &609516988 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2040743001750857726, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
@@ -601,6 +605,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1134408701 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1964393160223976327, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 609516984}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!1 &1246981474 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2369267365005390134, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 609516984}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1315229187
 GameObject:
   m_ObjectHideFlags: 0
@@ -782,6 +802,11 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1569582867 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 338362934053018903, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 609516984}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1593372558
 GameObject:
   m_ObjectHideFlags: 0
@@ -814,6 +839,17 @@ Transform:
   - {fileID: 1315229188}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1889021544 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8893447304025695150, guid: ac6e99c0c38964b13a8a7c5c675781c2, type: 3}
+  m_PrefabInstance: {fileID: 609516984}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
