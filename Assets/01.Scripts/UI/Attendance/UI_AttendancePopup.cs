@@ -84,11 +84,11 @@ public class UI_AttendancePopup : MonoBehaviour
         // 오늘 받을 수 있는지 구한다.
         bool canClaim = _claimUseCase.CanExecute();
 
-        // 칸마다 그 일차의 보상, 재화 아이콘, 받은 표시를 채운다. 1번 칸이 1일차이고, 받을 수 있으면 받은 칸 수 다음 칸이 오늘 칸이다.
+        // 칸마다 그 일차의 보상, 재화 아이콘, 받은 표시를 채운다. 1번 칸이 1일차이고, 받은 칸 수보다 앞의 칸이 받은 칸이다.
         for (int i = 0; i < _slots.Length; i++)
         {
             AttendanceReward reward = manager.GetReward(i + 1);
-            _slots[i].Show(reward, GetIcon(reward.Type), i < claimedCount, canClaim && i == claimedCount);
+            _slots[i].Show(reward, GetIcon(reward.Type), i < claimedCount);
         }
 
         // 받을 수 있을 때만 받기 버튼을 켜고 안내 문구를 바꾼다.
