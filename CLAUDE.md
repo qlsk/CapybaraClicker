@@ -18,45 +18,49 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 용어
 
-| 기획의 말 | 코드 이름 |
-| --- | --- |
-| 카피바라 | `Capybara` |
-| 오리의 자동 공격 | `AutoClicker` |
-| 골드·젬 | `CurrencyType.Gold`, `CurrencyType.Gem` |
-| 재화 | `Currency` |
-| 클릭 파워·자동 파워 | `ClickPower`, `AutoPower` |
-| 업그레이드 | `UpgradeType`, `UpgradeSpec` |
-| 계정 | `Account`, `PlayerId` |
-| 출석 | `AttendanceManager` |
-| 회원가입 | Register |
-| 로그인 | LogIn |
-| 로그아웃 | LogOut |
+
+| 기획의 말       | 코드 이름                                   |
+| ----------- | --------------------------------------- |
+| 카피바라        | `Capybara`                              |
+| 오리의 자동 공격   | `AutoClicker`                           |
+| 골드·젬        | `CurrencyType.Gold`, `CurrencyType.Gem` |
+| 재화          | `Currency`                              |
+| 클릭 파워·자동 파워 | `ClickPower`, `AutoPower`               |
+| 업그레이드       | `UpgradeType`, `UpgradeSpec`            |
+| 계정          | `Account`, `PlayerId`                   |
+| 출석          | `AttendanceManager`                     |
+| 회원가입        | Register                                |
+| 로그인         | LogIn                                   |
+| 로그아웃        | LogOut                                  |
+
 
 ## 파일 자리
 
 `Assets/` 최상위 폴더는 번호 접두사 규칙을 따른다. 새 에셋은 맞는 번호 폴더에 두고, 인게임 에셋은 그 아래 `Ingame/`에 둔다.
 새 오브젝트는 맞는 묶음 아래에 둔다. 단, 씬이 바뀌어도 남는 `AccountManager`는 `DontDestroyOnLoad`를 쓰므로 `LoginScene`의 루트에 둔다.
 
-| 폴더 | 용도 |
-| --- | --- |
-| `00.Scenes` | Scene |
-| `01.Scripts` | 게임 C# 스크립트 |
-| `02.Prefabs` | 재사용 프리팹 (`Ingame/`: Stage, Capybara, Duck, DamageFloater) |
-| `03.Sprites` | 캐릭터·오브젝트·배경 스프라이트 |
-| `04.Textures` | 머티리얼·셰이더용 텍스처 |
-| `05.Animations` | Animation Clip, Animator Controller |
-| `06.Materials` | Material |
-| `07.Shaders` | Shader, Shader Graph |
-| `08.VFX` | Particle System, Trail 등 시각 효과 |
-| `09.Audio` | BGM, SFX |
-| `10.UI` | UI 에셋과 프리팹 (`Prefabs/`: HUD, UI_UpgradeItem, UI_Login, UI_AttendancePopup / `Sprites/`: UI 스프라이트) |
-| `11.Data` | ScriptableObject, CSV, JSON 등 기획 값 |
-| `12.Fonts` | 폰트와 TextMesh Pro 에셋 |
-| `13.Physics` | Physics Material |
-| `14.Rendering` | Render Pipeline, Renderer 설정 |
-| `15.Settings` | Input Actions, 씬 템플릿 등 설정 에셋 |
-| `16.Editors` | 에디터 전용 스크립트와 도구 |
-| `19.ThirdParty` | 외부 에셋, 플러그인, 라이브러리 |
+
+| 폴더              | 용도                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------- |
+| `00.Scenes`     | Scene                                                                                                |
+| `01.Scripts`    | 게임 C# 스크립트                                                                                           |
+| `02.Prefabs`    | 재사용 프리팹 (`Ingame/`: Stage, Capybara, Duck, DamageFloater)                                            |
+| `03.Sprites`    | 캐릭터·오브젝트·배경 스프라이트                                                                                    |
+| `04.Textures`   | 머티리얼·셰이더용 텍스처                                                                                        |
+| `05.Animations` | Animation Clip, Animator Controller                                                                  |
+| `06.Materials`  | Material                                                                                             |
+| `07.Shaders`    | Shader, Shader Graph                                                                                 |
+| `08.VFX`        | Particle System, Trail 등 시각 효과                                                                       |
+| `09.Audio`      | BGM, SFX                                                                                             |
+| `10.UI`         | UI 에셋과 프리팹 (`Prefabs/`: HUD, UI\_UpgradeItem, UI\_Login, UI\_AttendancePopup / `Sprites/`: UI 스프라이트) |
+| `11.Data`       | ScriptableObject, CSV, JSON 등 기획 값                                                                   |
+| `12.Fonts`      | 폰트와 TextMesh Pro 에셋                                                                                  |
+| `13.Physics`    | Physics Material                                                                                     |
+| `14.Rendering`  | Render Pipeline, Renderer 설정                                                                         |
+| `15.Settings`   | Input Actions, 씬 템플릿 등 설정 에셋                                                                         |
+| `16.Editors`    | 에디터 전용 스크립트와 도구                                                                                      |
+| `19.ThirdParty` | 외부 에셋, 플러그인, 라이브러리                                                                                   |
+
 
 - `Assets/05.Animations/Ingame`의 클립(`Capybara_Idle`, `Duck_Idle`)과 Animator Controller(`Capybara`, `Duck`)는 요청 없이 고치지 않는다.
 - Unity가 생성한 파일과 폴더(`*.csproj`, `*.sln`, `Library`, `Temp`, `Logs`, `UserSettings`)는 손으로 고치지 않는다.
@@ -90,16 +94,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Microsoft .NET 코딩 컨벤션을 따른다. `.editorconfig`가 `Assets/01.Scripts/**.cs`에 아래 규칙을 적용하고, pre-commit 훅이 위반을 막는다.
 
-| 대상 | 규칙 | 예 |
-| --- | --- | --- |
-| 클래스·구조체·열거형·메서드·프로퍼티·이벤트·로컬 함수 | PascalCase | `Capybara`, `Hit`, `ClickPower` |
-| private 필드 | `_camelCase` | `_clickPower` |
-| 매개변수·지역 변수 | camelCase | `damage` |
-| private const·private static readonly | PascalCase | `MaxLevel` |
-| 인터페이스 | `I` + PascalCase | `IFeedback` |
-| 들여쓰기 | 공백 4칸 | |
-| 중괄호 | 새 줄에서 연다 (Allman). 한 줄짜리 제어문은 생략 가능, 여러 줄이면 필수 | |
-| 접근 제한자 | 인터페이스 멤버를 빼고 항상 적는다 | |
+
+| 대상                                    | 규칙                                             | 예                               |
+| ------------------------------------- | ---------------------------------------------- | ------------------------------- |
+| 클래스·구조체·열거형·메서드·프로퍼티·이벤트·로컬 함수        | PascalCase                                     | `Capybara`, `Hit`, `ClickPower` |
+| private 필드                            | `_camelCase`                                   | `_clickPower`                   |
+| 매개변수·지역 변수                            | camelCase                                      | `damage`                        |
+| private const·private static readonly | PascalCase                                     | `MaxLevel`                      |
+| 인터페이스                                 | `I` + PascalCase                               | `IFeedback`                     |
+| 들여쓰기                                  | 공백 4칸                                          |                                 |
+| 중괄호                                   | 새 줄에서 연다 (Allman). 한 줄짜리 제어문은 생략 가능, 여러 줄이면 필수 |                                 |
+| 접근 제한자                                | 인터페이스 멤버를 빼고 항상 적는다                            |                                 |
+
 
 Unity에서 더 지키는 것:
 
@@ -133,7 +139,6 @@ Conventional Commits 형식이며 본문이 필수다 (제목, 빈 줄, 본문 1
 
 - 변경이 많으면 한 번에 커밋하지 않고 의미 있는 작업 단위로 나눠 여러 커밋으로 만든다. 한 커밋에는 하나의 목적만 담고, 요청과 무관한 변경(씬·에셋의 자동 수정 등)은 섞지 않는다.
 - scope(`feat(growth):`의 괄호 부분)는 쓰지 않는다. 훅은 허용하지만 이 저장소에서는 `type: description`만 쓴다.
-
 - 기본 타입: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`
 - 게임 개발 타입: `gameplay`, `asset`, `level`, `balance`, `ui`, `audio`, `vfx`, `anim`, `content`
 
@@ -158,6 +163,24 @@ dotnet format CapybaraClicker.sln --severity warn --include Assets/01.Scripts/
 ```
 
 pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전체를 검사한다.
+
+
+
+## TDD 이슈 사이클
+
+`docs/features/{기능}/[issues.md](http://issues.md)`의 이슈는 한 이슈씩 이 순서로 만든다. N은 이슈 번호다.
+
+1. `/test-scenarios N`: 시그니처와 테스트 시나리오를 정한다 (Skill)
+2. `/tdd-red N`: 실패하는 테스트와 stub을 쓴다 (Skill)
+3. `/tdd-green N`: 테스트가 모두 통과하는 만큼만 구현한다 (Skill)
+4. 화면 연결과 Play 확인: Green이 만들지 않은 화면을 연결하고, 「Play로 확인」 완료 조건은 사람이 Play에서 본다
+5. `ac-verifier` 에이전트: 완료 조건을 따로 검증한다. 테스트 통과가 완료 조건 충족은 아니다
+6. `/tdd-refactor N`: 테스트를 지키며 구조를 고친다. 테스트가 깨지면 바로 되돌린다
+7. 커밋
+
+단계마다 사람이 결과를 본다. 사람이 부르지 않은 다음 단계를 스스로 시작하지 않는다.
+
+완료 조건 검증이나 Play에서 빠진 곳이 나오면, EditMode 테스트로 확인할 수 있는 것은 실패하는 테스트부터 더한다(2단계로 돌아간다).
 
 ## 아웃게임 구조
 
