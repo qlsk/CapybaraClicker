@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\candidate.json",
+    "sha256": "7c40b7f20b15eff4cead51e5eee9ee5d5332af368119c2d64917aea2922d9dea",
+    "bytes": 10055
+  },
+  "artifact": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.html",
+    "sha256": "b687f246b67ff633784417aca588f9ef32c2b419a5c1b9b98d013a3f4f546eae",
+    "bytes": 998266
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.finalize.json",
+    "summaryReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "d9d90b5d44c86e04f6dfbf68addcfc2c761ef999",
+    "count": 19
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:09:57.769Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4978,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 9,
+      "routesOverSuggestedBends": 5,
+      "routesOverSuggestedStretch": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "uicur-get",
+            "from": "ui-currency",
+            "to": "currency-manager",
+            "label": "Get(Gold·Gem)",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "cur-evt-uiup",
+            "from": "currency-manager",
+            "to": "ui-upgrade-item",
+            "label": "구독: OnCurrencyChanged",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            123,
+            295
+          ],
+          "sharedNode": "currency-manager"
+        },
+        {
+          "left": {
+            "id": "uicur-get",
+            "from": "ui-currency",
+            "to": "currency-manager",
+            "label": "Get(Gold·Gem)",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "id": "usecase-cur",
+            "from": "purchase-usecase",
+            "to": "currency-manager",
+            "label": "Get·TrySpend(cost)",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            123,
+            244
+          ],
+          "sharedNode": "currency-manager"
+        },
+        {
+          "left": {
+            "id": "cur-evt-uicur",
+            "from": "currency-manager",
+            "to": "ui-currency",
+            "label": "구독: OnCurrencyChanged",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "id": "usecase-cur",
+            "from": "purchase-usecase",
+            "to": "currency-manager",
+            "label": "Get·TrySpend(cost)",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            72,
+            270
+          ],
+          "sharedNode": "currency-manager"
+        },
+        {
+          "left": {
+            "id": "uiup-get",
+            "from": "ui-upgrade-item",
+            "to": "upgrade-manager",
+            "label": "Get(type)",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "up-evt-uiup",
+            "from": "upgrade-manager",
+            "to": "ui-upgrade-item",
+            "label": "구독: OnUpgradeChanged",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "point": [
+            914,
+            291
+          ],
+          "sharedNode": "ui-upgrade-item"
+        },
+        {
+          "left": {
+            "id": "cur-evt-uiup",
+            "from": "currency-manager",
+            "to": "ui-upgrade-item",
+            "label": "구독: OnCurrencyChanged",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "usecase-up",
+            "from": "purchase-usecase",
+            "to": "upgrade-manager",
+            "label": "Get·TryLevelUp",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            848,
+            295
+          ]
+        },
+        {
+          "left": {
+            "id": "save-cur",
+            "from": "save-manager",
+            "to": "currency-manager",
+            "label": "Save()",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "capy-add",
+            "from": "capybara",
+            "to": "currency-manager",
+            "label": "Add(골드)",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "point": [
+            361,
+            414.05
+          ],
+          "sharedNode": "currency-manager"
+        },
+        {
+          "left": {
+            "id": "up-levelup",
+            "from": "upgrade-manager",
+            "to": "upgrade",
+            "label": "TryLevelUp()",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "right": {
+            "id": "capy-add",
+            "from": "capybara",
+            "to": "currency-manager",
+            "label": "Add(골드)",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "point": [
+            899,
+            521
+          ]
+        },
+        {
+          "left": {
+            "id": "up-spec",
+            "from": "upgrade-manager",
+            "to": "spec-table",
+            "label": "Specs 읽기",
+            "collectionIndex": 16,
+            "artifactIndex": 17
+          },
+          "right": {
+            "id": "capy-add",
+            "from": "capybara",
+            "to": "currency-manager",
+            "label": "Add(골드)",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "point": [
+            990,
+            420
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "uicur-get",
+            "from": "ui-currency",
+            "to": "currency-manager",
+            "label": "Get(Gold·Gem)",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "bends": 4,
+          "stretch": 1.132
+        },
+        {
+          "relationship": {
+            "id": "cur-evt-uicur",
+            "from": "currency-manager",
+            "to": "ui-currency",
+            "label": "구독: OnCurrencyChanged",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 4,
+          "stretch": 1.403
+        },
+        {
+          "relationship": {
+            "id": "up-evt-uiup",
+            "from": "upgrade-manager",
+            "to": "ui-upgrade-item",
+            "label": "구독: OnUpgradeChanged",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 4,
+          "stretch": 1.647
+        },
+        {
+          "relationship": {
+            "id": "up-repo",
+            "from": "upgrade-manager",
+            "to": "upgrade-repo-if",
+            "label": "Load·Save",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "bends": 3,
+          "stretch": 1.093
+        },
+        {
+          "relationship": {
+            "id": "capy-add",
+            "from": "capybara",
+            "to": "currency-manager",
+            "label": "Add(골드)",
+            "collectionIndex": 24,
+            "artifactIndex": 25
+          },
+          "bends": 5,
+          "stretch": 1.259,
+          "directCorridorBlockers": [
+            {
+              "id": "save-manager",
+              "label": "SaveManager",
+              "box": [
+                436,
+                376,
+                120,
+                60
+              ]
+            },
+            {
+              "id": "upgrade-manager",
+              "label": "UpgradeManager",
+              "box": [
+                832,
+                376,
+                120,
+                60
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": true
+    },
+    "hints": [
+      "currency-manager has 6 relationships facing its right side, which fits 3 ports: make that side at least 102px, or move some of those neighbours so they face another side of currency-manager.",
+      "ui-currency → currency-manager and currency-manager → ui-upgrade-item cross next to currency-manager: move node ui-currency or ui-upgrade-item so the two reach currency-manager from different sides (for example one level with it, one directly above or below it).",
+      "ui-currency → currency-manager and purchase-usecase → currency-manager cross next to currency-manager: move node ui-currency or purchase-usecase so the two reach currency-manager from different sides (for example one level with it, one directly above or below it).",
+      "currency-manager → ui-currency and purchase-usecase → currency-manager cross next to currency-manager: move node ui-currency or purchase-usecase so the two reach currency-manager from different sides (for example one level with it, one directly above or below it).",
+      "ui-upgrade-item → upgrade-manager and upgrade-manager → ui-upgrade-item cross next to ui-upgrade-item: trace both routes near ui-upgrade-item and check whether each has room for a separate approach.",
+      "currency-manager → ui-upgrade-item crosses purchase-usecase → upgrade-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "save-manager → currency-manager and capybara → currency-manager cross next to currency-manager: move node save-manager or capybara so the two reach currency-manager from different sides (for example one level with it, one directly above or below it).",
+      "upgrade-manager → upgrade crosses capybara → currency-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

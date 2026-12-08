@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-04T06:11:20.345Z",
+  "specification": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\candidate.json",
+    "sha256": "d0aa0792715022d1fd506305a1ccac7692ac364cdafd887af506dbe907ada0ac",
+    "bytes": 10055
+  },
+  "artifact": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.html",
+    "sha256": "b687f246b67ff633784417aca588f9ef32c2b419a5c1b9b98d013a3f4f546eae",
+    "bytes": 998266
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\jhang\\.claude\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\candidate.json",
+        "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "aacf6baf-eeb4-4882-97c7-28c0ea544eb2",
+        "stage": "check",
+        "type": "architecture",
+        "input": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\candidate.json",
+        "output": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.html",
+        "error": "Final artifact check failed; the previous artifact was preserved.",
+        "diagnostics": [
+          {
+            "code": "composition/desktop-readability",
+            "severity": "error",
+            "message": "Final artifact failed composition/desktop-readability.",
+            "subject": {
+              "check": "composition",
+              "nodeId": "currency"
+            },
+            "evidence": {
+              "owner": {
+                "kind": "node",
+                "id": "currency"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 1346,
+              "budgetBasis": "recognized-declared-wide",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "viewport-cap",
+              "viewBoxWidth": 1439,
+              "scale": 0.935371785962474,
+              "text": "값 객체 (CurrencyType + 금액)",
+              "detail": "context",
+              "sourceFontPx": 6.4,
+              "projectedFontPx": 5.986379430159833,
+              "minimumProjectedFontPx": 6
+            },
+            "supportedFixes": [
+              "Preserve the semantic text and any supplied coordinates, routes, sides, channels, and labels. Compactly reflow automatic spacing and empty corridors so the complete viewBox width is at most 1435px (current 1439px; 6.4px source text at 1346px desktop budget). If supplied geometry fixes that width, use a renderer-supported semantic text-size setting or renderer-level fix instead. Position-only label controls cannot repair its projection. The declared Reader reports a viewport-cap limit and 1346px actual diagram budget; do not assume an uncapped viewport."
+            ]
+          }
+        ],
+        "provenance": "failed",
+        "checker": {
+          "ok": false,
+          "file": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\currency-upgrade.html",
+          "artifact": {
+            "sha256": "4a577be8eb1f83224537cce03884f95b4deeabacb344420f43df7ccb32e502a3",
+            "bytes": 998011
+          },
+          "checks": [
+            {
+              "name": "single_svg",
+              "ok": true,
+              "details": [
+                "found 1 <svg> block(s)"
+              ]
+            },
+            {
+              "name": "finite_svg",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "orthogonal_arrows",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "label_route_clearance",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "relationship_crossings",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "relationship_corridors",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "container_border_runs",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "route_rhythm",
+              "ok": true,
+              "details": []
+            },
+            {
+              "name": "legend_clearance",
+              "ok": true,
+              "details": []
+            }
+          ],
+          "composition": {
+            "schemaVersion": 1,
+            "profile": "showcase",
+            "status": "fail",
+            "summary": {
+              "errors": 1,
+              "warnings": 0
+            },
+            "metrics": {
+              "properCrossings": 0,
+              "resolvedCrossovers": 7,
+              "ambiguousCorridors": 0,
+              "arrowheadCollisions": 0,
+              "containerBorderRuns": 0,
+              "labelRouteClearanceIssues": 0,
+              "labelCanvasOverflowIssues": 0,
+              "minLabelRouteClearance": 5,
+              "desktopReadabilityIssues": 1,
+              "viewportHeightIssues": 0,
+              "minProjectedNodeTextPx": 5.986379430159833,
+              "maxBends": 4,
+              "routesOverSuggestedBends": 4,
+              "maxStretch": 1.403,
+              "routesOverSuggestedStretch": 1,
+              "minSegmentPx": 16,
+              "minInteriorSegmentPx": 16,
+              "shortSegmentCount": 0,
+              "shortEndpointSegmentCount": 0,
+              "shortInteriorSegmentCount": 0,
+              "microSegmentCount": 0
+            },
+            "suggestedLimits": {
+              "bendsPerRelationship": 2,
+              "stretch": 1.35,
+              "segmentPx": 16,
+              "microSegmentPx": 8
+            },
+            "routeReview": {
+              "crossings": [
+                {
+                  "left": {
+                    "id": "uicur-get",
+                    "from": "ui-currency",
+                    "to": "currency-manager",
+                    "label": "Get(Gold·Gem)",
+                    "collectionIndex": 0,
+                    "artifactIndex": 1
+                  },
+                  "right": {
+                    "id": "cur-evt-uiup",
+                    "from": "currency-manager",
+                    "to": "ui-upgrade-item",
+                    "label": "구독: OnCurrencyChanged",
+                    "collectionIndex": 5,
+                    "artifactIndex": 6
+                  },
+                  "point": [
+                    123,
+                    295
+                  ],
+                  "sharedNode": "currency-manager"
+                },
+                {
+                  "left": {
+                    "id": "cur-evt-uiup",
+                    "from": "currency-manager",
+                    "to": "ui-upgrade-item",
+                    "label": "구독: OnCurrencyChanged",
+                    "collectionIndex": 5,
+                    "artifactIndex": 6
+                  },
+                  "right": {
+                    "id": "usecase-cur",
+                    "from": "purchase-usecase",
+                    "to": "currency-manager",
+                    "label": "Get·TrySpend(cost)",
+                    "collectionIndex": 6,
+                    "artifactIndex": 7
+                  },
+                  "point": [
+                    144,
+                    295
+                  ],
+                  "sharedNode": "currency-manager"
+                },
+                {
+                  "left": {
+                    "id": "cur-evt-uiup",
+                    "from": "currency-manager",
+                    "to": "ui-upgrade-item",
+                    "label": "구독: OnCurrencyChanged",
+                    "collectionIndex": 5,
+                    "artifactIndex": 6
+                  },
+                  "right": {
+                    "id": "usecase-up",
+                    "from": "purchase-usecase",
+                    "to": "upgrade-manager",
+                    "label": "Get·TryLevelUp",
+                    "collectionIndex": 7,
+                    "artifactIndex": 8
+                  },
+                  "point": [
+                    720,
+                    295
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "usecase-cur",
+                    "from": "purchase-usecase",
+                    "to": "currency-manager",
+                    "label": "Get·TrySpend(cost)",
+                    "collectionIndex": 6,
+                    "artifactIndex": 7
+                  },
+                  "right": {
+                    "id": "cur-evt-save",
+                    "from": "currency-manager",
+                    "to": "save-manager",
+                    "label": "구독: 변경 표시",
+                    "collectionIndex": 8,
+                    "artifactIndex": 9
+                  },
+                  "point": [
+                    144,
+                    334
+                  ],
+                  "sharedNode": "currency-manager"
+                },
+                {
+                  "left": {
+                    "id": "up-levelup",
+                    "from": "upgrade-manager",
+                    "to": "upgrade",
+                    "label": "TryLevelUp()",
+                    "collectionIndex": 15,
+                    "artifactIndex": 16
+                  },
+                  "right": {
+                    "id": "capy-add",
+                    "from": "capybara",
+                    "to": "currency-manager",
+                    "label": "Add(골드)",
+                    "collectionIndex": 24,
+                    "artifactIndex": 25
+                  },
+                  "point": [
+                    899,
+                    521
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "up-spec",
+                    "from": "upgrade-manager",
+                    "to": "spec-table",
+                    "label": "Specs 읽기",
+                    "collectionIndex": 16,
+                    "artifactIndex": 17
+                  },
+                  "right": {
+                    "id": "capy-add",
+                    "from": "capybara",
+                    "to": "currency-manager",
+                    "label": "Add(골드)",
+                    "collectionIndex": 24,
+                    "artifactIndex": 25
+                  },
+                  "point": [
+                    1090,
+                    521
+                  ]
+                },
+                {
+                  "left": {
+                    "id": "up-repo",
+                    "from": "upgrade-manager",
+                    "to": "upgrade-repo-if",
+                    "label": "Load·Save",
+                    "collectionIndex": 18,
+                    "artifactIndex": 19
+                  },
+                  "right": {
+                    "id": "capy-add",
+                    "from": "capybara",
+                    "to": "currency-manager",
+                    "label": "Add(골드)",
+                    "collectionIndex": 24,
+                    "artifactIndex": 25
+                  },
+                  "point": [
+                    610,
+                    521
+                  ]
+                }
+              ],
+              "crowdedSides": [
+                {
+                  "node": "currency-manager",
+                  "label": "CurrencyManager",
+                  "side": "right",
+                  "relationships": 6,
+                  "sidePx": 60,
+                  "neededPx": 102
+                }
+              ],
+              "detours": [
+                {
+                  "relationship": {
+                    "id": "uicur-get",
+                    "from": "ui-currency",
+                    "to": "currency-manager",
+                    "label": "Get(Gold·Gem)",
+                    "collectionIndex": 0,
+                    "artifactIndex": 1
+                  },
+                  "bends": 4,
+                  "stretch": 1.132
+                },
+                {
+                  "relationship": {
+                    "id": "cur-evt-uicur",
+                    "from": "currency-manager",
+                    "to": "ui-currency",
+                    "label": "구독: OnCurrencyChanged",
+                    "collectionIndex": 1,
+                    "artifactIndex": 2
+                  },
+                  "bends": 4,
+                  "stretch": 1.403
+                },
+                {
+                  "relationship": {
+                    "id": "up-repo",
+                    "from": "upgrade-manager",
+                    "to": "upgrade-repo-if",
+                    "label": "Load·Save",
+                    "collectionIndex": 18,
+                    "artifactIndex": 19
+                  },
+                  "bends": 3,
+                  "stretch": 1.093
+                },
+                {
+                  "relationship": {
+                    "id": "clicker-hit",
+                    "from": "clicker",
+                    "to": "capybara",
+                    "label": "Hit(ClickInfo)",
+                    "collectionIndex": 22,
+                    "artifactIndex": 23
+                  },
+                  "bends": 4,
+                  "stretch": 1.237,
+                  "directCorridorBlockers": [
+                    {
+                      "id": "auto-clicker",
+                      "label": "AutoClicker",
+                      "box": [
+                        1228,
+                        228,
+                        120,
+                        60
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "leadingSpace": {
+              "measured": true,
+              "emptyTopPx": 50,
+              "emptyTopRatio": 0.061,
+              "occupiedTop": 50,
+              "viewBoxTop": 0,
+              "canvasHeight": 824,
+              "typicalNodeHeight": 60,
+              "reviewSuggested": false
+            },
+            "desktopReadability": {
+              "budgetBasis": "recognized-declared-wide",
+              "readerContract": "declared-wide-v1",
+              "availableDiagramWidth": 1346,
+              "actualBudgetPx": 1346,
+              "actualReaderWidth": 1376,
+              "desiredReaderWidth": 1469,
+              "viewportCap": 1376,
+              "limit": "viewport-cap",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "hardFloorPx": 6,
+              "hardFloorMet": false,
+              "minimumOwner": {
+                "kind": "node",
+                "id": "currency"
+              },
+              "minimumSourceTextPx": 6.4,
+              "minimumProjectedTextPx": 5.986379430159833,
+              "semanticTextCount": 65
+            },
+            "issues": [
+              {
+                "severity": "info",
+                "code": "composition/label-route-ownership",
+                "label": "Get(Gold·Gem)",
+                "labelRelationship": {
+                  "id": "uicur-get",
+                  "from": "ui-currency",
+                  "to": "currency-manager",
+                  "label": "Get(Gold·Gem)",
+                  "collectionIndex": 0,
+                  "artifactIndex": 1
+                },
+                "otherRelationship": {
+                  "id": "cur-evt-uicur",
+                  "from": "currency-manager",
+                  "to": "ui-currency",
+                  "label": "구독: OnCurrencyChanged",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "ownClearance": 6,
+                "otherClearance": 5,
+                "labelRect": {
+                  "x": 44.6,
+                  "y": 251,
+                  "width": 72.4,
+                  "height": 14
+                },
+                "detail": "Label \"Get(Gold·Gem)\" is closer to relationship id \"cur-evt-uicur\" (\"currency-manager\" -> \"ui-currency\") than to its own route."
+              },
+              {
+                "severity": "info",
+                "code": "composition/label-route-ownership",
+                "label": "구독: OnCurrencyChanged",
+                "labelRelationship": {
+                  "id": "cur-evt-uicur",
+                  "from": "currency-manager",
+                  "to": "ui-currency",
+                  "label": "구독: OnCurrencyChanged",
+                  "collectionIndex": 1,
+                  "artifactIndex": 2
+                },
+                "otherRelationship": {
+                  "id": "uicur-get",
+                  "from": "ui-currency",
+                  "to": "currency-manager",
+                  "label": "Get(Gold·Gem)",
+                  "collectionIndex": 0,
+                  "artifactIndex": 1
+                },
+                "ownClearance": 45,
+                "otherClearance": 6.3,
+                "labelRect": {
+                  "x": 129.3,
+                  "y": 250,
+                  "width": 120.4,
+                  "height": 14
+                },
+                "detail": "Label \"구독: OnCurrencyChanged\" is closer to relationship id \"uicur-get\" (\"ui-currency\" -> \"currency-manager\") than to its own route."
+              },
+              {
+                "severity": "error",
+                "code": "composition/desktop-readability",
+                "nodeId": "currency",
+                "owner": {
+                  "kind": "node",
+                  "id": "currency"
+                },
+                "viewportWidth": 1440,
+                "viewportHeight": 900,
+                "availableDiagramWidth": 1346,
+                "budgetBasis": "recognized-declared-wide",
+                "readerContract": "declared-wide-v1",
+                "requestedTargetPx": 7.5,
+                "requestedTargetMet": false,
+                "budgetLimit": "viewport-cap",
+                "viewBoxWidth": 1439,
+                "scale": 0.935371785962474,
+                "text": "값 객체 (CurrencyType + 금액)",
+                "detail": "context",
+                "sourceFontPx": 6.4,
+                "projectedFontPx": 5.986379430159833,
+                "minimumProjectedFontPx": 6
+              }
+            ]
+          }
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/desktop-readability",
+      "severity": "error",
+      "message": "Final artifact failed composition/desktop-readability.",
+      "subject": {
+        "check": "composition",
+        "nodeId": "currency"
+      },
+      "evidence": {
+        "owner": {
+          "kind": "node",
+          "id": "currency"
+        },
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "availableDiagramWidth": 1346,
+        "budgetBasis": "recognized-declared-wide",
+        "readerContract": "declared-wide-v1",
+        "requestedTargetPx": 7.5,
+        "requestedTargetMet": false,
+        "budgetLimit": "viewport-cap",
+        "viewBoxWidth": 1439,
+        "scale": 0.935371785962474,
+        "text": "값 객체 (CurrencyType + 금액)",
+        "detail": "context",
+        "sourceFontPx": 6.4,
+        "projectedFontPx": 5.986379430159833,
+        "minimumProjectedFontPx": 6
+      },
+      "supportedFixes": [
+        "Preserve the semantic text and any supplied coordinates, routes, sides, channels, and labels. Compactly reflow automatic spacing and empty corridors so the complete viewBox width is at most 1435px (current 1439px; 6.4px source text at 1346px desktop budget). If supplied geometry fixes that width, use a renderer-supported semantic text-size setting or renderer-level fix instead. Position-only label controls cannot repair its projection. The declared Reader reports a viewport-cap limit and 1346px actual diagram budget; do not assume an uncapped viewport."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\review-2\\currency-upgrade.finalize.json",
+    "summaryReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-currency-upgrade-20261204-150835\\review-2\\currency-upgrade.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-04T06:11:21.527Z",
+  "durationMs": 1182,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-04T06:09:57.769Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}
