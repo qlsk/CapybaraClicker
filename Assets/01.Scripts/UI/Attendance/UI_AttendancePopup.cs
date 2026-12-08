@@ -48,8 +48,9 @@ public class UI_AttendancePopup : MonoBehaviour
 
     private void OnEnable()
     {
-        // 출석 기록이 바뀌면 다시 그리도록 구독하고, 지금 상태로 한 번 그린다.
+        // 출석 기록이 바뀌거나 앱이 돌아오면 다시 그리도록 구독하고, 지금 상태로 한 번 그린다.
         AttendanceManager.Instance.OnAttendanceChanged += Refresh;
+        AttendanceManager.Instance.OnTodayRefreshed += Refresh;
         Refresh();
 
         // 투명하고 작은 모습에서 시작해 나타나며 커진다.
@@ -73,10 +74,10 @@ public class UI_AttendancePopup : MonoBehaviour
         _justClaimed = false;
 
         // 구독을 해제한다. 매니저가 먼저 사라졌으면 건너뛴다.
-        if (AttendanceManager.Instance != null)
-        {
-            AttendanceManager.Instance.OnAttendanceChanged -= Refresh;
-        }
+        AttendanceManager manager = AttendanceManager.Instance;
+        if (manager == null) return;
+        manager.OnAttendanceChanged -= Refresh;
+        manager.OnTodayRefreshed -= Refresh;
     }
 
     private void OnClaimButtonClicked()

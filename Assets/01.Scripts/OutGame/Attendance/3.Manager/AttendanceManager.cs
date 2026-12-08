@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-// 출석 보상 표와 출석 기록을 들고, 일차별 보상을 알려 주고 수령을 처리하는 매니저.
+// 출석 보상 표와 출석 기록을 들고, 일차별 보상을 알려 주고 수령을 처리하고, 앱이 돌아오면 다시 그리라고 알리는 매니저.
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
     [SerializeField] private AttendanceRewardTableSO _rewardTable;
@@ -15,6 +15,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     public IReadOnlyAttendance Attendance => _attendance;
     public DateTime Today => _dateProvider.Today;
     public event Action OnAttendanceChanged;
+
+    // 오늘 날짜를 다시 확인했으니 다시 그리라는 알림. 출석 기록은 바뀌지 않았으므로 저장하지 않는다.
+    public event Action OnTodayRefreshed;
 
     protected override void OnAwake()
     {
@@ -42,6 +45,15 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 로그인한 계정의 저장소를 만들고 저장된 기록을 불러온다.
         _repository = new PlayerPrefsAttendanceRepository(email);
         _attendance = _repository.Load();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        // 백그라운드로 갈 때는 할 일이 없다.
+        if (paused) return;
+
+        // 포그라운드로 돌아오면 그 사이 날짜가 바뀌었을 수 있으니 다시 그리라고 알린다.
+        OnTodayRefreshed?.Invoke();
     }
 
     public AttendanceReward GetReward(int day)
