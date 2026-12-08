@@ -16,8 +16,9 @@ public class UI_Currency : MonoBehaviour
 
     private void OnDisable()
     {
-        // 구독을 해제한다.
-        CurrencyManager.Instance.OnCurrencyChanged -= Refresh;
+        // 씬이 내려갈 때는 CurrencyManager가 먼저 파괴됐을 수 있으므로 있을 때만 구독을 해제한다.
+        CurrencyManager currencyManager = CurrencyManager.Instance;
+        if (currencyManager != null) currencyManager.OnCurrencyChanged -= Refresh;
     }
 
     public void Refresh()
