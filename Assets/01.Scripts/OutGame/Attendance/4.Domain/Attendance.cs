@@ -17,7 +17,11 @@ public class Attendance : IReadOnlyAttendance
 
     public int GetClaimedCountOn(DateTime today)
     {
-        // 바퀴 리셋 없이 저장된 받은 칸 수를 그대로 돌려준다.
+        // 한 바퀴를 다 받았고 오늘이 마지막 수령 날과 다른 날이면 새 바퀴이므로 0이다.
+        if (ClaimedCount == DaysPerCycle && CanClaim(today))
+            return 0;
+
+        // 그 밖에는 저장된 받은 칸 수를 그대로 돌려준다.
         return ClaimedCount;
     }
 
@@ -43,8 +47,8 @@ public class Attendance : IReadOnlyAttendance
         if (!CanClaim(today))
             return false;
 
-        // 받은 칸 수를 올리고 마지막 수령 날짜를 오늘로 바꾼다.
-        ClaimedCount++;
+        // 오늘 기준 받은 칸 수 다음 칸을 받고 마지막 수령 날짜를 오늘로 바꾼다.
+        ClaimedCount = GetClaimedCountOn(today) + 1;
         LastClaimDate = today;
         return true;
     }
