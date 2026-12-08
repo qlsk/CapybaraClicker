@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\candidate.json",
+    "sha256": "6adb2b81f8744df555e9d286551928e366d632cbdf721e57e12c78eb366d1285",
+    "bytes": 8112
+  },
+  "artifact": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\ingame-structure.html",
+    "sha256": "d678e6b3eee562d3a01a052df334ba08bef0f7b2c4739cdd694220868e9eae49",
+    "bytes": 967727
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\ingame-structure.finalize.json",
+    "summaryReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\ingame-structure.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\ingame-structure.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "29ecb6d7867e80a7bde12468f6284a250e82644b",
+    "count": 12
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T04:48:31.038Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3460,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "container-flash",
+            "from": "container",
+            "to": "flash",
+            "label": "",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "container-scale",
+            "from": "container",
+            "to": "scale",
+            "label": "",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            784,
+            483
+          ],
+          "sharedNode": "container"
+        },
+        {
+          "left": {
+            "id": "container-flash",
+            "from": "container",
+            "to": "flash",
+            "label": "",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "id": "container-sound",
+            "from": "container",
+            "to": "sound",
+            "label": "",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            784,
+            497
+          ],
+          "sharedNode": "container"
+        }
+      ],
+      "detours": [],
+      "truncated": false
+    },
+    "hints": [
+      "container → flash and container → scale cross next to container: move node flash or scale so the two reach container from different sides (for example one level with it, one directly above or below it).",
+      "container → flash and container → sound cross next to container: move node flash or sound so the two reach container from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

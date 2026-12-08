@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "카피바라 클리커 인게임 구조",
+    "output": ".archify/architecture-ingame-structure-20261203-135655/ingame-structure.html",
+    "quality_profile": "showcase",
+    "locale": "ko",
+    "repository": {
+      "url": "https://github.com/qlsk/CapybaraClicker.git",
+      "revision": "29ecb6d7867e80a7bde12468f6284a250e82644b",
+      "link_mode": "local-only"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "UI 스크립트" },
+        "backend": { "label": "게임 로직" },
+        "database": { "label": "매니저(상태)" },
+        "cloud": { "label": "피드백(연출)" },
+        "external": { "label": "플레이어" }
+      }
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "player",
+      "type": "external",
+      "label": "플레이어",
+      "sublabel": "화면 터치",
+      "icon": "person",
+      "pos": [40, 40],
+      "size": [150, 64]
+    },
+    {
+      "id": "clicker",
+      "type": "backend",
+      "label": "Clicker",
+      "sublabel": "손 클릭 · ClickPower 사용",
+      "tag": "Manual",
+      "pos": [280, 40],
+      "size": [250, 64],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Click/Clicker.cs", "line": 14, "end_line": 40, "label": "HandleClick" }]
+    },
+    {
+      "id": "auto",
+      "type": "backend",
+      "label": "AutoClicker",
+      "sublabel": "오리 · 간격마다 AutoPower로",
+      "tag": "Auto",
+      "pos": [730, 40],
+      "size": [260, 64],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Click/AutoClicker.cs", "line": 22, "end_line": 47, "label": "TickAutoHit" }]
+    },
+    {
+      "id": "capybara",
+      "type": "backend",
+      "label": "Capybara",
+      "sublabel": "Hit(ClickInfo) · 두 갈래로 나눔",
+      "tag": "분기점",
+      "pos": [500, 210],
+      "size": [260, 68],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Capybara/Capybara.cs", "line": 13, "end_line": 19, "label": "Hit" }]
+    },
+    {
+      "id": "gm",
+      "type": "database",
+      "label": "GameManager",
+      "sublabel": "골드·젬, 클릭/자동 파워",
+      "tag": "Singleton",
+      "pos": [100, 212],
+      "size": [240, 64],
+      "sources": [{ "path": "Assets/01.Scripts/OutGame/GameManager.cs", "line": 10, "end_line": 27, "label": "OnCurrencyChanged, AddGold" }]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "UI_Currency",
+      "sublabel": "Refresh()로 골드·젬 표시",
+      "pos": [100, 430],
+      "size": [240, 64],
+      "sources": [{ "path": "Assets/01.Scripts/UI/Currency/UI_Currency.cs", "line": 9, "end_line": 24, "label": "OnEnable, Refresh" }]
+    },
+    {
+      "id": "container",
+      "type": "backend",
+      "label": "FeedbackContainer",
+      "sublabel": "자식 IFeedback 6종에 PlayFeedback() 호출",
+      "pos": [500, 400],
+      "size": [260, 124],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/FeedbackContainer.cs", "line": 8, "end_line": 21, "label": "Awake, PlayAll" }]
+    },
+    {
+      "id": "shake",
+      "type": "cloud",
+      "label": "CameraShakeFeedback",
+      "sublabel": "카메라 흔들기",
+      "tag": "Manual만",
+      "pos": [880, 250],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/CameraShakeFeedback.cs", "line": 29, "end_line": 48, "label": "PlayFeedback" }]
+    },
+    {
+      "id": "effect",
+      "type": "cloud",
+      "label": "ClickEffectFeedback",
+      "sublabel": "클릭 위치 파티클",
+      "tag": "Manual만",
+      "pos": [880, 330],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/ClickEffectFeedback.cs", "line": 20, "end_line": 32, "label": "PlayFeedback" }]
+    },
+    {
+      "id": "floater",
+      "type": "cloud",
+      "label": "DamageFloaterFeedback",
+      "sublabel": "대미지 숫자 띄우기",
+      "pos": [880, 410],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/DamageFloaterFeedback.cs", "line": 21, "end_line": 33, "label": "PlayFeedback" }]
+    },
+    {
+      "id": "flash",
+      "type": "cloud",
+      "label": "FlashFeedback",
+      "sublabel": "번쩍임",
+      "pos": [880, 490],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/FlashFeedback.cs", "line": 19, "end_line": 25, "label": "PlayFeedback" }]
+    },
+    {
+      "id": "scale",
+      "type": "cloud",
+      "label": "ScaleFeedback",
+      "sublabel": "움찔(펀치 스케일)",
+      "pos": [880, 570],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/ScaleFeedback.cs", "line": 19, "end_line": 25, "label": "PlayFeedback" }]
+    },
+    {
+      "id": "sound",
+      "type": "cloud",
+      "label": "SoundFeedback",
+      "sublabel": "효과음 재생",
+      "pos": [880, 650],
+      "size": [300, 60],
+      "sources": [{ "path": "Assets/01.Scripts/InGame/Feedback/SoundFeedback.cs", "line": 17, "end_line": 21, "label": "PlayFeedback" }]
+    }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "IFeedback 구현 6종", "wraps": ["shake", "effect", "floater", "flash", "scale", "sound"] }
+  ],
+  "connections": [
+    { "id": "player-clicker", "from": "player", "to": "clicker", "label": "누름" },
+    { "id": "clicker-capybara", "from": "clicker", "to": "capybara", "label": "호출 Hit(Manual)", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "id": "auto-capybara", "from": "auto", "to": "capybara", "label": "호출 Hit(Auto)", "variant": "emphasis", "fromSide": "bottom", "toSide": "top" },
+    { "id": "capybara-gm", "from": "capybara", "to": "gm", "label": "호출 AddGold()", "fromSide": "left", "toSide": "right" },
+    { "id": "capybara-container", "from": "capybara", "to": "container", "label": "호출 PlayAll()", "fromSide": "bottom", "toSide": "top" },
+    { "id": "ui-gm-subscribe", "from": "ui", "to": "gm", "label": "구독 +=", "variant": "dashed", "fromSide": "top", "toSide": "bottom" },
+    { "id": "gm-ui-event", "from": "gm", "to": "ui", "label": "OnCurrencyChanged 발생", "variant": "dashed", "fromSide": "bottom", "toSide": "top" },
+    { "id": "container-shake", "from": "container", "to": "shake", "fromSide": "right", "toSide": "left" },
+    { "id": "container-effect", "from": "container", "to": "effect", "fromSide": "right", "toSide": "left" },
+    { "id": "container-floater", "from": "container", "to": "floater", "fromSide": "right", "toSide": "left" },
+    { "id": "container-flash", "from": "container", "to": "flash", "fromSide": "right", "toSide": "left" },
+    { "id": "container-scale", "from": "container", "to": "scale", "fromSide": "right", "toSide": "left" },
+    { "id": "container-sound", "from": "container", "to": "sound", "fromSide": "right", "toSide": "left" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "선 종류 읽는 법",
+      "items": [
+        "실선 = 메서드 호출",
+        "굵은 실선 = 두 입력이 Capybara.Hit()로 모이는 길",
+        "점선 = 이벤트 구독과 발생 (OnCurrencyChanged)",
+        "FeedbackContainer → 피드백 선은 모두 PlayFeedback(ClickInfo) 호출"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "골드 흐름",
+      "items": [
+        "Clicker는 ClickPower, AutoClicker는 AutoPower를 GameManager에서 읽어 ClickInfo를 만든다",
+        "Hit()가 GameManager.AddGold()를 호출하고, AddGold()가 OnCurrencyChanged를 발생시킨다",
+        "UI_Currency는 OnEnable에서 구독, OnDisable에서 해제한다",
+        "GameManager는 UI를 모르고 이벤트만 낸다"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "연출 흐름",
+      "items": [
+        "FeedbackContainer는 Awake에서 자식의 IFeedback을 모은다",
+        "PlayAll()이 모든 피드백에 같은 ClickInfo를 넘긴다",
+        "카메라 흔들기와 클릭 이펙트는 Manual일 때만 동작한다",
+        "나머지 네 피드백은 Auto에도 동작한다"
+      ]
+    }
+  ]
+}

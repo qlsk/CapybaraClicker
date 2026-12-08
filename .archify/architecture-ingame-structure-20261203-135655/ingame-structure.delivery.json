@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8c63d486-65a0-40ea-80d4-c197571a8d04",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\candidate.json",
+  "output": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-ingame-structure-20261203-135655\\ingame-structure.html",
+  "specification": {
+    "sha256": "a20533c8b030e9669ce07ed3f2e1ab72328fb44fff2229bf965530224ad93a98",
+    "bytes": 10910
+  },
+  "artifact": {
+    "sha256": "55664fd885fd84d119906bb84a45233edb743b4d9d1a5dd6f5df1b601987a775",
+    "bytes": 965214
+  }
+}
