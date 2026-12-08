@@ -86,7 +86,7 @@ HUD의 출석 버튼으로 출석 창을 열고 닫으며, 7칸에 데이터 에
 - 1.UI:
   - `UI_AttendancePopup`이 `OnEnable`에서 `OnAttendanceChanged`를 구독해 다시 그리고 `OnDisable`에서 해제한다.
   - `ClaimButton`은 `CanExecute()`로 켜고 끈다. `MessageText`는 받을 수 있으면 "오늘 출석 보상을 받으세요.", 아니면 "내일 다시 와 주세요."
-  - `UI_AttendanceSlot`은 오늘 기준 받은 칸이면 `CheckIcon`·`DoneCover`를 켜고, 오늘 칸이면 `Highlight`를 켠다. 받은 칸 판단은 `GetClaimedCountOn(today)`만 쓴다.
+  - `UI_AttendanceSlot`은 오늘 기준 받은 칸이면 `Highlight`·`ReadyBg`(노란 배경)·`Check`·`CheckIcon`을 켜고 `Sparkle`·`DoneCover`는 끈다. 받지 않은 칸은 모두 끈다(오늘 칸도 흰색). 받은 칸 판단은 `GetClaimedCountOn(today)`만 쓴다.
 
 ### 완료 조건
 
@@ -115,13 +115,13 @@ HUD의 출석 버튼으로 출석 창을 열고 닫으며, 7칸에 데이터 에
 
 - Given Play를 막 시작해 오늘 받을 수 있을 때
   When 출석 창을 열면
-  Then 1일차 칸이 강조되고, `ClaimButton`이 켜져 있으며, "오늘 출석 보상을 받으세요."가 보인다.
+  Then 7칸 모두 흰색이고 체크가 없으며, `ClaimButton`이 켜져 있고, "오늘 출석 보상을 받으세요."가 보인다.
 - Given 출석 창이 열려 있고 받을 수 있을 때
   When 「보상 수령」을 누르면
-  Then HUD의 골드가 100 늘고, 1일차 칸에 체크와 덮개가 보이며, `ClaimButton`이 꺼지고 "내일 다시 와 주세요."가 보인다. 창은 열린 채로 남는다.
+  Then HUD의 골드가 100 늘고, 1일차 칸이 노랗게 강조되고 체크가 보이며, `ClaimButton`이 꺼지고 "내일 다시 와 주세요."가 보인다. 창은 열린 채로 남는다.
 - Given 오늘 이미 받았을 때
   When 창을 닫았다 다시 열면
-  Then 1일차 칸은 체크된 채이고 `ClaimButton`은 꺼져 있다.
+  Then 1일차 칸은 노란 강조와 체크가 남아 있고 `ClaimButton`은 꺼져 있다.
 - Given 출석 창이 열려 있고 받을 수 있을 때
   When 「보상 수령」을 빠르게 여러 번 누르면
   Then 골드는 100만 늘어난다.
@@ -168,7 +168,7 @@ HUD의 출석 버튼으로 출석 창을 열고 닫으며, 7칸에 데이터 에
   Then 7칸 모두 체크로 보이고 `ClaimButton`은 꺼져 있다.
 - Given 7일차를 받은 뒤 기기 날짜를 다음 날로 바꾸고 Play를 다시 시작하지 않은 채
   When 창을 닫았다 다시 열면
-  Then 체크가 모두 지워지고 1일차가 강조되며, 받으면 1일차 보상(골드 100)을 받는다.
+  Then 노란 강조와 체크가 모두 지워지고, 받으면 1일차 보상(골드 100)을 받는다.
 
 ---
 
@@ -242,7 +242,7 @@ HUD의 출석 버튼으로 출석 창을 열고 닫으며, 7칸에 데이터 에
 받을 수 있을 때는 오늘 칸과 창이 반짝이고, 받으면 `Confetti`가 켜진다. 애니메이션 없이 켜고 끄기만 한다.
 
 - 1.UI:
-  - `UI_AttendanceSlot`: 오늘 칸이고 받을 수 있으면 `ReadyBg`, `Sparkle`을 켠다. `ReadyBg`가 없는 칸은 건너뛴다.
+  - `UI_AttendanceSlot`: 오늘 칸이고 받을 수 있으면 `Highlight`, `Sparkle`을 켠다. `ReadyBg`(노란 배경)는 받은 칸에만 쓰므로 켜지 않는다.
   - `UI_AttendancePopup`: 받을 수 있으면 `ReadyGlow`, `FxGlow`, `FxRays`, `FxSparkle`을 켠다. `private bool _justClaimed`를 들고, `Execute()`가 `true`를 돌려주면 켜서 `Confetti`를 보이며 `OnDisable`에서 끈다(ADR-8).
 
 ### 완료 조건
@@ -255,7 +255,7 @@ HUD의 출석 버튼으로 출석 창을 열고 닫으며, 7칸에 데이터 에
 
 - Given 오늘 받을 수 있을 때
   When 출석 창을 열면
-  Then 오늘 칸의 `Highlight`·`ReadyBg`·`Sparkle`과 `ReadyGlow`·`FxGlow`·`FxRays`·`FxSparkle`이 보이고, `Confetti`는 보이지 않는다. 다른 칸의 강조 오브젝트는 꺼져 있다.
+  Then 오늘 칸의 `Sparkle`(배경은 흰색 그대로)과 `ReadyGlow`·`FxGlow`·`FxRays`·`FxSparkle`이 보이고, `Confetti`는 보이지 않는다. 다른 칸의 강조 오브젝트는 꺼져 있다.
 - Given 출석 창이 열려 있고 받을 수 있을 때
   When 「보상 수령」을 누르면
   Then 반짝임 오브젝트가 모두 꺼지고 `Confetti`가 보인다.
