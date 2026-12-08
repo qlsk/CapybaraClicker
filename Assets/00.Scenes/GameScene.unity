@@ -393,6 +393,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FlashFeedback
   _flashColor: {r: 1, g: 0, b: 0, a: 1}
   _flashDuration: 0.2
+--- !u!1 &419399958 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8160099125596828435, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
+  m_PrefabInstance: {fileID: 1384455533}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &450836407 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6247491129558117609, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
@@ -768,6 +773,7 @@ Transform:
   - {fileID: 1552313089}
   - {fileID: 318047721}
   - {fileID: 1795196505}
+  - {fileID: 1757449560}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &888505772 stripped
@@ -988,10 +994,6 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 359870961559218974, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "1\uC77C\uCC28\n+100 \uACE8\uB4DC"
-      objectReference: {fileID: 0}
-    - target: {fileID: 359870961559218974, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -1014,10 +1016,6 @@ PrefabInstance:
     - target: {fileID: 2320480623612885876, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 2405957881308689811, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "2\uC77C\uCC28\n+100 \uACE8\uB4DC"
       objectReference: {fileID: 0}
     - target: {fileID: 2405957881308689811, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1116,10 +1114,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4064046890535654754, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "5\uC77C\uCC28\n+100 \uACE8\uB4DC"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4064046890535654754, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -1140,24 +1134,12 @@ PrefabInstance:
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 4152535731175510879, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "3\uC77C\uCC28\n+5 \uC82C"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4152535731175510879, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 4211521221772222666, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "7\uC77C\uCC28\n+5 \uC82C"
-      objectReference: {fileID: 0}
-    - target: {fileID: 4211521221772222666, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 5055378624899162435, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "6\uC77C\uCC28\n+5 \uC82C"
       objectReference: {fileID: 0}
     - target: {fileID: 5055378624899162435, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1178,10 +1160,6 @@ PrefabInstance:
     - target: {fileID: 5418394000826805190, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 5645574717779706162, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
-      propertyPath: m_text
-      value: "4\uC77C\uCC28\n+100 \uACE8\uB4DC"
       objectReference: {fileID: 0}
     - target: {fileID: 5645574717779706162, guid: 051b09e61aec5014e80080ff26f87f11, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1668,6 +1646,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1757449559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1757449560}
+  - component: {fileID: 1757449561}
+  m_Layer: 0
+  m_Name: AttendanceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1757449560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757449559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 885441910}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1757449561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757449559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49722c2305b7a65468e9f45bc62eb1fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttendanceManager
+  _rewardTable: {fileID: 11400000, guid: b7211ab732e6f02448b1fe830e75f801, type: 2}
 --- !u!114 &1791149014 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2597429870666430345, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
@@ -1845,6 +1868,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 1265731790605182184, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
+      propertyPath: _popup
+      value: 
+      objectReference: {fileID: 419399958}
     - target: {fileID: 1444048623562402400, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4279898140
