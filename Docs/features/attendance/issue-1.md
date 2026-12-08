@@ -194,18 +194,18 @@ public class UI_AttendanceSlot : MonoBehaviour
 
 ## Play로 확인 (시나리오로 만들지 않음)
 
-- [ ] Given GameScene에 들어왔을 때
+- [x] Given GameScene에 들어왔을 때
   When 아무것도 누르지 않으면
   Then 출석 창이 열려 있지 않다.
-- [ ] Given 출석 창이 닫혀 있을 때
+- [x] Given 출석 창이 닫혀 있을 때
   When HUD의 `AttendanceButton`을 누르면
-  Then 출석 창이 열리고 7칸에 "100 / 100 / 5 / 100 / 100 / 5 / 100"이 보이며, 1·2·4·5일차는 골드 아이콘, 3·6·7일차는 젬 아이콘이다.
-- [ ] Given 출석 창이 열려 있을 때
+  Then 출석 창이 열리고 7칸에 "+100 골드 / +100 골드 / +5 젬 / +100 골드 / +100 골드 / +5 젬 / +100 젬"이 보이며, 1·2·4·5일차는 골드 아이콘, 3·6·7일차는 젬 아이콘이다.
+- [x] Given 출석 창이 열려 있을 때
   When `CloseButton`을 누르면
   Then 출석 창이 닫힌다.
-- [ ] Given `AttendanceRewardTable.asset`의 3일차를 골드 300으로 바꿨을 때
+- [x] Given `AttendanceRewardTable.asset`의 3일차를 골드 300으로 바꿨을 때
   When 출석 창을 열면
   Then 3일차 칸에 300과 골드 아이콘이 보인다.
-- [ ] Given `AttendanceManager`에 보상 표를 연결하지 않았을 때
+- [x] Given `AttendanceManager`에 보상 표를 연결하지 않았을 때
   When Play를 시작하면
   Then Console에 `InvalidOperationException`이 보인다.
