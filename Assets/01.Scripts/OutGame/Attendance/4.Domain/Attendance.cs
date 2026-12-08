@@ -1,0 +1,51 @@
+using System;
+
+// 받은 칸 수와 마지막 수령 날짜를 들고 오늘 출석 보상을 받을 수 있는지 판단하고 수령하는 엔티티.
+public class Attendance : IReadOnlyAttendance
+{
+    public const int DaysPerCycle = 7;
+
+    public Attendance(int claimedCount, DateTime? lastClaimDate)
+    {
+        // 받은 칸 수와 마지막 수령 날짜를 그대로 저장한다.
+        ClaimedCount = claimedCount;
+        LastClaimDate = lastClaimDate;
+    }
+
+    public int ClaimedCount { get; private set; }
+    public DateTime? LastClaimDate { get; private set; }
+
+    public int GetClaimedCountOn(DateTime today)
+    {
+        // 바퀴 리셋 없이 저장된 받은 칸 수를 그대로 돌려준다.
+        return ClaimedCount;
+    }
+
+    public bool CanClaim(DateTime today)
+    {
+        // 마지막 수령 날짜가 없거나 날짜 부분이 오늘과 다르면 받을 수 있다(시각은 무시한다).
+        return LastClaimDate == null || LastClaimDate.Value.Date != today.Date;
+    }
+
+    public int GetClaimDay(DateTime today)
+    {
+        // 오늘 받을 수 없으면 예외를 던진다.
+        if (!CanClaim(today))
+            throw new InvalidOperationException("오늘은 이미 출석 보상을 받았습니다.");
+
+        // 오늘 받을 칸은 받은 칸 수 다음이다.
+        return GetClaimedCountOn(today) + 1;
+    }
+
+    public bool TryClaim(DateTime today)
+    {
+        // 오늘 받을 수 없으면 상태를 바꾸지 않고 실패한다.
+        if (!CanClaim(today))
+            return false;
+
+        // 받은 칸 수를 올리고 마지막 수령 날짜를 오늘로 바꾼다.
+        ClaimedCount++;
+        LastClaimDate = today;
+        return true;
+    }
+}
