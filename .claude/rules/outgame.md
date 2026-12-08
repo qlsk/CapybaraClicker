@@ -34,6 +34,7 @@ paths:
 - 예외: 매니저는 쓸 저장소 구현체를 직접 만든다(`new PlayerPrefs…Repository()`). 그 밖에는 4계층의 인터페이스로만 다룬다.
 - 예외: 인게임 코드는 매니저를 바로 참조해 값을 읽거나 바꾼다. 예: 클릭 파워를 `UpgradeManager`에서 읽고, 번 골드를 `CurrencyManager`에 더한다.
 - 도메인끼리는 4계층의 값 객체를 함께 쓸 수 있다. 예: 업그레이드 비용이 재화 값 객체다. 다른 도메인의 매니저를 부르는 일은 유스케이스가 한다.
+- 예외로 입력 칸의 안내문은 Presentation이 Domain의 명세에 바로 묻고 그 `ErrorMessage`를 보여 준다. 버튼을 켜고 끄는 일은 그대로 UseCase의 `CanExecute`로 정한다.
 
 ## 구성 요소
 
