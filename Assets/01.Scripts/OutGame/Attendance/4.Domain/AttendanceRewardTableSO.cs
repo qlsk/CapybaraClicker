@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,6 +7,5 @@ public class AttendanceRewardTableSO : ScriptableObject
 {
     [SerializeField] private List<AttendanceReward> _rewards = new List<AttendanceReward>();
 
-    // 구현 전 껍데기: Green 단계에서 채운다.
-    public IReadOnlyList<AttendanceReward> Rewards => throw new NotImplementedException();
+    public IReadOnlyList<AttendanceReward> Rewards => _rewards;
 }

@@ -15,19 +15,18 @@ public class AttendanceReward
 
     public AttendanceReward(CurrencyType type, double amount)
     {
-        // 구현 전 껍데기: Green 단계에서 채운다.
-        throw new NotImplementedException();
+        // 받은 종류와 금액을 그대로 넣는다. 값 검사는 Currency로 바꿀 때 한다.
+        _type = type;
+        _amount = amount;
     }
 
-    // 구현 전 껍데기: Green 단계에서 채운다.
-    public CurrencyType Type => throw new NotImplementedException();
+    public CurrencyType Type => _type;
 
-    // 구현 전 껍데기: Green 단계에서 채운다.
-    public double Amount => throw new NotImplementedException();
+    public double Amount => _amount;
 
     public Currency ToCurrency()
     {
-        // 구현 전 껍데기: Green 단계에서 채운다.
-        throw new NotImplementedException();
+        // 종류와 금액으로 재화 값을 만든다. 잘못된 값은 Currency 생성자가 막는다.
+        return new Currency(_type, _amount);
     }
 }

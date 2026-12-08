@@ -171,20 +171,20 @@ public class UI_AttendanceSlot : MonoBehaviour
 
 ### `AttendanceReward`
 
-- [ ] [정상] AttendanceReward 생성자 — 젬, 100으로 만들면 `Type`은 `CurrencyType.Gem`, `Amount`는 100이다
-- [ ] [정상] AttendanceReward.ToCurrency — 젬 100인 보상이면 종류가 젬이고 금액이 100인 `Currency`를 돌려준다
-- [ ] [정상] AttendanceReward.ToCurrency — 골드 100인 보상이면 종류가 골드이고 금액이 100인 `Currency`를 돌려준다
-- [ ] [경계] AttendanceReward 빈 생성자 — 인자 없이 만들면 `Type`은 `CurrencyType.Gold`, `Amount`는 100이다
-- [ ] [경계] AttendanceReward.ToCurrency — 골드 0인 보상이면 예외 없이 금액이 0인 골드 `Currency`를 돌려준다
-- [ ] [경계] AttendanceReward 생성자 — 금액 -1로 만들면 예외 없이 만들어지고 `Amount`는 -1이다
-- [ ] [예외] AttendanceReward.ToCurrency — 금액이 -1이면 `ArgumentOutOfRangeException`을 던진다
-- [ ] [예외] AttendanceReward.ToCurrency — 금액이 `double.NaN`이면 `ArgumentOutOfRangeException`을 던진다
-- [ ] [예외] AttendanceReward.ToCurrency — 금액이 `double.PositiveInfinity`이면 `ArgumentOutOfRangeException`을 던진다
-- [ ] [예외] AttendanceReward.ToCurrency — 종류가 `CurrencyType.Count`이면 `ArgumentOutOfRangeException`을 던진다
+- [x] [정상] AttendanceReward 생성자 — 젬, 100으로 만들면 `Type`은 `CurrencyType.Gem`, `Amount`는 100이다
+- [x] [정상] AttendanceReward.ToCurrency — 젬 100인 보상이면 종류가 젬이고 금액이 100인 `Currency`를 돌려준다
+- [x] [정상] AttendanceReward.ToCurrency — 골드 100인 보상이면 종류가 골드이고 금액이 100인 `Currency`를 돌려준다
+- [x] [경계] AttendanceReward 빈 생성자 — 인자 없이 만들면 `Type`은 `CurrencyType.Gold`, `Amount`는 100이다
+- [x] [경계] AttendanceReward.ToCurrency — 골드 0인 보상이면 예외 없이 금액이 0인 골드 `Currency`를 돌려준다
+- [x] [경계] AttendanceReward 생성자 — 금액 -1로 만들면 예외 없이 만들어지고 `Amount`는 -1이다
+- [x] [예외] AttendanceReward.ToCurrency — 금액이 -1이면 `ArgumentOutOfRangeException`을 던진다
+- [x] [예외] AttendanceReward.ToCurrency — 금액이 `double.NaN`이면 `ArgumentOutOfRangeException`을 던진다
+- [x] [예외] AttendanceReward.ToCurrency — 금액이 `double.PositiveInfinity`이면 `ArgumentOutOfRangeException`을 던진다
+- [x] [예외] AttendanceReward.ToCurrency — 종류가 `CurrencyType.Count`이면 `ArgumentOutOfRangeException`을 던진다
 
 ### `AttendanceRewardTableSO`
 
-- [ ] [경계] AttendanceRewardTableSO.Rewards — `ScriptableObject.CreateInstance`로 새로 만든 표는 칸이 0개다
+- [x] [경계] AttendanceRewardTableSO.Rewards — `ScriptableObject.CreateInstance`로 새로 만든 표는 칸이 0개다
 
 ## 완료 조건 대조
 
