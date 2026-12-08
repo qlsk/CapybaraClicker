@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // 업그레이드 기획 테이블로 종류마다 Upgrade를 만들어 들고, 레벨을 올리는 매니저.
 public class UpgradeManager : SingletonBehaviour<UpgradeManager>
@@ -8,7 +9,11 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
     [SerializeField] private UpgradeSpecTableSO _specTable;
 
     private readonly Dictionary<UpgradeType, Upgrade> _upgrades = new Dictionary<UpgradeType, Upgrade>();
-    private readonly IUpgradeRepository _repository = new PlayerPrefsUpgradeRepository();
+    // 로그인한 이메일이 없을 때 돌아갈 씬 이름.
+    private const string LoginSceneName = "LoginScene";
+
+    // 로그인한 계정의 저장소. 로그인한 이메일이 없으면 만들지 않아 null이다.
+    private IUpgradeRepository _repository;
 
     public event Action<IReadOnlyUpgrade> OnUpgradeChanged;
 
@@ -32,7 +37,23 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
             throw new InvalidOperationException($"{nameof(UpgradeManager)}에 업그레이드 테이블이 연결되지 않았습니다.");
         }
 
+        // 로그인한 이메일을 가져온다. LoginScene을 거치지 않았으면 AccountManager가 없다.
+        AccountManager accountManager = AccountManager.Instance;
+        string email = accountManager != null ? accountManager.Email : null;
+
+        // 이메일이 있으면 그 계정의 저장소를 만들고, 없으면 경고를 남기고 LoginScene을 연다.
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning($"[{nameof(UpgradeManager)}] 로그인한 이메일이 없어 {LoginSceneName}을 엽니다.");
+            SceneManager.LoadScene(LoginSceneName);
+        }
+        else
+        {
+            _repository = new PlayerPrefsUpgradeRepository(email);
+        }
+
         // 테이블의 줄마다 저장된 레벨로 Upgrade를 불러오고, 이미 있는 종류면 겹친 것으로 적어 둔다.
+        // 저장소가 없으면 씬이 바뀌기 전까지 읽혀도 되게 레벨 0으로 만든다.
         List<UpgradeType> duplicated = new List<UpgradeType>();
         foreach (UpgradeSpec spec in _specTable.Specs)
         {
@@ -42,7 +63,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
                 continue;
             }
 
-            _upgrades.Add(spec.Type, _repository.Load(spec));
+            _upgrades.Add(spec.Type, _repository != null ? _repository.Load(spec) : new Upgrade(spec, 0));
         }
 
         // 테이블에 없는 종류를 빠진 것으로 적어 둔다.
@@ -84,6 +105,9 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     public void Save()
     {
+        // 로그인한 계정의 저장소가 없으면 어디에도 쓰지 않는다.
+        if (_repository == null) return;
+
         // 모든 업그레이드의 레벨을 저장소에 쓴다. 언제 부를지는 SaveManager가 정한다.
         foreach (Upgrade upgrade in _upgrades.Values)
         {
