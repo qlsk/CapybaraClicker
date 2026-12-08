@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 게임 데이터를 언제 저장할지 정하는 매니저. 바뀐 것이 있으면 일정 간격마다, 그리고 앱이 백그라운드로 가거나 꺼질 때 저장한다.
+// 게임 데이터를 언제 저장할지 정하는 매니저. 바뀐 것이 있으면 일정 간격마다, 그리고 앱이 백그라운드로 가거나 꺼질 때 저장하고, 출석 보상을 받으면 바로 저장한다.
 public class SaveManager : SingletonBehaviour<SaveManager>
 {
     private const float SaveInterval = 5f;
@@ -13,6 +13,9 @@ public class SaveManager : SingletonBehaviour<SaveManager>
         // 재화나 업그레이드가 바뀌면 저장할 것이 생겼다고 표시한다.
         CurrencyManager.Instance.OnCurrencyChanged += MarkDirty;
         UpgradeManager.Instance.OnUpgradeChanged += OnUpgradeChanged;
+
+        // 출석 보상을 받으면 간격을 기다리지 않고 바로 모두 저장한다.
+        AttendanceManager.Instance.OnAttendanceChanged += SaveAll;
     }
 
     private void OnDisable()
@@ -23,6 +26,9 @@ public class SaveManager : SingletonBehaviour<SaveManager>
 
         UpgradeManager upgradeManager = UpgradeManager.Instance;
         if (upgradeManager != null) upgradeManager.OnUpgradeChanged -= OnUpgradeChanged;
+
+        AttendanceManager attendanceManager = AttendanceManager.Instance;
+        if (attendanceManager != null) attendanceManager.OnAttendanceChanged -= SaveAll;
     }
 
     private void Update()
@@ -65,9 +71,18 @@ public class SaveManager : SingletonBehaviour<SaveManager>
         // 바뀐 것이 없으면 저장하지 않는다.
         if (!_isDirty) return;
 
-        // 각 매니저에게 저장을 맡기고 표시를 끈다.
+        // 바뀐 것이 있으면 모두 저장한다.
+        SaveAll();
+    }
+
+    private void SaveAll()
+    {
+        // 보상을 잃지 않도록 재화 → 출석 → 업그레이드 순서로 각 매니저에게 저장을 맡긴다.
         CurrencyManager.Instance.Save();
+        AttendanceManager.Instance.Save();
         UpgradeManager.Instance.Save();
+
+        // 모두 저장했으므로 표시를 끈다.
         _isDirty = false;
     }
 }

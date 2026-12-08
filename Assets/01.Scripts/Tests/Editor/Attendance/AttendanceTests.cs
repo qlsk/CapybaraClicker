@@ -480,4 +480,83 @@ public class AttendanceTests
         Assert.That(attendance.ClaimedCount, Is.EqualTo(7));
         Assert.That(attendance.LastClaimDate, Is.EqualTo(Dec08));
     }
+
+    // ===== Attendance 생성자 (이슈 4: 기록 검사) =====
+
+    [Test]
+    public void 칸_0_날짜_없음이면_예외_없이_만들어지고_ClaimedCount는_0_LastClaimDate는_null이다()
+    {
+        // 준비: 만든 기록을 담을 변수를 둔다.
+        Attendance attendance = null;
+
+        // 실행: 0칸, 날짜 없음으로 만든다. 예외가 나지 않아야 한다.
+        Assert.DoesNotThrow(() => attendance = new Attendance(0, null));
+
+        // 확인: 칸은 0, 날짜는 null이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(0));
+        Assert.That(attendance.LastClaimDate, Is.Null);
+    }
+
+    [Test]
+    public void 칸_3_2026_12_08이면_예외_없이_만들어지고_ClaimedCount는_3_LastClaimDate는_2026_12_08이다()
+    {
+        // 준비: 만든 기록을 담을 변수를 둔다.
+        Attendance attendance = null;
+
+        // 실행: 3칸, 2026-12-08로 만든다. 예외가 나지 않아야 한다.
+        Assert.DoesNotThrow(() => attendance = new Attendance(3, Dec08));
+
+        // 확인: 칸은 3, 날짜는 2026-12-08이어야 한다.
+        Assert.That(attendance.ClaimedCount, Is.EqualTo(3));
+        Assert.That(attendance.LastClaimDate, Is.EqualTo(Dec08));
+    }
+
+    [Test]
+    public void 칸_1_2026_12_08이면_예외_없이_만들어진다()
+    {
+        // 실행과 확인: 1칸, 2026-12-08로 만들면 예외가 나지 않아야 한다.
+        Assert.DoesNotThrow(() => new Attendance(1, Dec08));
+    }
+
+    [Test]
+    public void 칸_7_2026_12_08이면_예외_없이_만들어진다()
+    {
+        // 실행과 확인: 7칸, 2026-12-08로 만들면 예외가 나지 않아야 한다.
+        Assert.DoesNotThrow(() => new Attendance(7, Dec08));
+    }
+
+    [Test]
+    public void 칸_음수_1_날짜_없음이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 실행과 확인: -1칸, 날짜 없음으로 만들면 범위 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(-1, null));
+    }
+
+    [Test]
+    public void 칸_8_2026_12_08이면_ArgumentOutOfRangeException을_던진다()
+    {
+        // 실행과 확인: 8칸, 2026-12-08로 만들면 범위 예외가 나야 한다.
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Attendance(8, Dec08));
+    }
+
+    [Test]
+    public void 칸_0_2026_12_08이면_ArgumentException을_던진다()
+    {
+        // 실행과 확인: 0칸인데 날짜가 있으면 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(0, Dec08));
+    }
+
+    [Test]
+    public void 칸_1_날짜_없음이면_ArgumentException을_던진다()
+    {
+        // 실행과 확인: 1칸인데 날짜가 없으면 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(1, null));
+    }
+
+    [Test]
+    public void 칸_7_날짜_없음이면_ArgumentException을_던진다()
+    {
+        // 실행과 확인: 7칸인데 날짜가 없으면 예외가 나야 한다.
+        Assert.Throws<ArgumentException>(() => new Attendance(7, null));
+    }
 }

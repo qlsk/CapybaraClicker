@@ -9,6 +9,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     private Attendance _attendance;
     private IDateProvider _dateProvider;
 
+    // 로그인한 계정의 저장소. 로그인한 이메일이 없으면 만들지 않아 null이다.
+    private IAttendanceRepository _repository;
+
     public IReadOnlyAttendance Attendance => _attendance;
     public DateTime Today => _dateProvider.Today;
     public event Action OnAttendanceChanged;
@@ -21,9 +24,24 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
             throw new InvalidOperationException($"{nameof(AttendanceManager)}에 출석 보상 표가 연결되지 않았습니다.");
         }
 
-        // 받은 적 없는 기록과 기기 시계로 시작한다.
-        _attendance = new Attendance(0, null);
+        // 오늘 날짜는 기기 시계로 정한다.
         _dateProvider = new DeviceDateProvider();
+
+        // 로그인한 이메일을 가져온다. LoginScene을 거치지 않았으면 AccountManager가 없다.
+        AccountManager accountManager = AccountManager.Instance;
+        string email = accountManager != null ? accountManager.Email : null;
+
+        // 이메일이 없으면 경고를 남기고 저장하지 않는 받은 적 없는 기록으로 둔다. LoginScene은 CurrencyManager가 연다.
+        if (string.IsNullOrEmpty(email))
+        {
+            Debug.LogWarning($"[{nameof(AttendanceManager)}] 로그인한 이메일이 없어 출석 기록을 불러오거나 저장하지 않습니다.");
+            _attendance = new Attendance(0, null);
+            return;
+        }
+
+        // 로그인한 계정의 저장소를 만들고 저장된 기록을 불러온다.
+        _repository = new PlayerPrefsAttendanceRepository(email);
+        _attendance = _repository.Load();
     }
 
     public AttendanceReward GetReward(int day)
@@ -49,5 +67,14 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 기록이 바뀌었음을 알린다.
         OnAttendanceChanged?.Invoke();
         return true;
+    }
+
+    public void Save()
+    {
+        // 로그인한 계정의 저장소가 없으면 어디에도 쓰지 않는다.
+        if (_repository == null) return;
+
+        // 출석 기록을 저장소에 쓴다. 언제 부를지는 SaveManager가 정한다.
+        _repository.Save(_attendance);
     }
 }

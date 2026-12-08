@@ -7,7 +7,25 @@ public class Attendance : IReadOnlyAttendance
 
     public Attendance(int claimedCount, DateTime? lastClaimDate)
     {
-        // 받은 칸 수와 마지막 수령 날짜를 그대로 저장한다.
+        // 받은 칸 수가 0~한 바퀴 칸 수 밖이면 만들 수 없다.
+        if (claimedCount < 0 || claimedCount > DaysPerCycle)
+        {
+            throw new ArgumentOutOfRangeException(nameof(claimedCount), claimedCount, $"받은 칸 수는 0~{DaysPerCycle}이어야 합니다.");
+        }
+
+        // 받은 칸이 없는데 마지막 수령 날짜가 있으면 맞지 않는 기록이다.
+        if (claimedCount == 0 && lastClaimDate != null)
+        {
+            throw new ArgumentException("받은 칸이 없으면 마지막 수령 날짜도 없어야 합니다.", nameof(lastClaimDate));
+        }
+
+        // 받은 칸이 있는데 마지막 수령 날짜가 없으면 맞지 않는 기록이다.
+        if (claimedCount > 0 && lastClaimDate == null)
+        {
+            throw new ArgumentException("받은 칸이 있으면 마지막 수령 날짜도 있어야 합니다.", nameof(lastClaimDate));
+        }
+
+        // 받은 칸 수와 마지막 수령 날짜를 저장한다.
         ClaimedCount = claimedCount;
         LastClaimDate = lastClaimDate;
     }
