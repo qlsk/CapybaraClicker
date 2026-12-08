@@ -2,6 +2,8 @@
 
 public class AccountManager : SingletonBehaviour<AccountManager>
 {
+    protected override bool Persistent => true;
+
     // 가입과 로그인을 맡는 인증 서비스.
     private IAuthService _authService;
 
