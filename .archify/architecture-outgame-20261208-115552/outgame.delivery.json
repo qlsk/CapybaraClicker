@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "17ea79fc-ce74-402a-bb74-fbfa9a1a3821",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\candidate.json",
+  "output": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\outgame.html",
+  "specification": {
+    "sha256": "4399815f5e9d40688ab3ca050929a6043124c3f6b6017cbfa272cd13df5a99fd",
+    "bytes": 15609
+  },
+  "artifact": {
+    "sha256": "74dec7a09a3014647ed30e60d39a09906e90730dca16246295e18171353b60f1",
+    "bytes": 1013579
+  }
+}

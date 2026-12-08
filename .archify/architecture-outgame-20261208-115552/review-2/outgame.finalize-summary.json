@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\candidate.json",
+    "sha256": "4399815f5e9d40688ab3ca050929a6043124c3f6b6017cbfa272cd13df5a99fd",
+    "bytes": 15609
+  },
+  "artifact": {
+    "path": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\outgame.html",
+    "sha256": "74dec7a09a3014647ed30e60d39a09906e90730dca16246295e18171353b60f1",
+    "bytes": 1013579
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\review-2\\outgame.finalize.json",
+    "summaryReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\review-2\\outgame.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\jhang\\OneDrive\\Desktop\\Unity\\Project\\CapybaraClicker\\.archify\\architecture-outgame-20261208-115552\\review-2\\outgame.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "4c953156d35bf32f2e61b02baffecafe0cf178f5",
+    "count": 31
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T01:49:07.539Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.4 → 3.3.5. A previous check at 2026-12-08T01:49:07.539Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3450,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 7,
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade-manager",
+            "label": "ClickPower",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "ui-currency-sub",
+            "from": "ui-currency",
+            "to": "currency-manager",
+            "label": "OnCurrencyChanged 구독",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "point": [
+            340,
+            344
+          ]
+        },
+        {
+          "left": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade-manager",
+            "label": "ClickPower",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "currency-email",
+            "from": "currency-manager",
+            "to": "account-manager",
+            "label": "Email",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "point": [
+            786,
+            369
+          ]
+        },
+        {
+          "left": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade-manager",
+            "label": "ClickPower",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "upgrade-item-sub-currency",
+            "from": "ui-upgrade-item",
+            "to": "currency-manager",
+            "label": "OnCurrencyChanged 구독",
+            "collectionIndex": 12,
+            "artifactIndex": 13
+          },
+          "point": [
+            507,
+            344
+          ]
+        },
+        {
+          "left": {
+            "id": "clicker-power",
+            "from": "clicker",
+            "to": "upgrade-manager",
+            "label": "ClickPower",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "usecase-spend",
+            "from": "purchase-usecase",
+            "to": "currency-manager",
+            "label": "Get / TrySpend",
+            "collectionIndex": 13,
+            "artifactIndex": 14
+          },
+          "point": [
+            570,
+            344
+          ]
+        },
+        {
+          "left": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade-manager",
+            "label": "AutoPower",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "right": {
+            "id": "currency-repo-impl",
+            "from": "pp-currency-repo",
+            "to": "i-currency-repo",
+            "label": "구현",
+            "collectionIndex": 8,
+            "artifactIndex": 9
+          },
+          "point": [
+            340,
+            628
+          ]
+        },
+        {
+          "left": {
+            "id": "currency-email",
+            "from": "currency-manager",
+            "to": "account-manager",
+            "label": "Email",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "upgrade-item-sub-upgrade",
+            "from": "ui-upgrade-item",
+            "to": "upgrade-manager",
+            "label": "OnUpgradeChanged 구독",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            934,
+            369
+          ]
+        },
+        {
+          "left": {
+            "id": "currency-email",
+            "from": "currency-manager",
+            "to": "account-manager",
+            "label": "Email",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "usecase-levelup",
+            "from": "purchase-usecase",
+            "to": "upgrade-manager",
+            "label": "Get / TryLevelUp",
+            "collectionIndex": 14,
+            "artifactIndex": 15
+          },
+          "point": [
+            814,
+            369
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "auto-power",
+            "from": "autoclicker",
+            "to": "upgrade-manager",
+            "label": "AutoPower",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1.061
+        },
+        {
+          "relationship": {
+            "id": "currency-email",
+            "from": "currency-manager",
+            "to": "account-manager",
+            "label": "Email",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 4,
+          "stretch": 1.079,
+          "directCorridorBlockers": [
+            {
+              "id": "upgrade-manager",
+              "label": "UpgradeManager",
+              "box": [
+                690,
+                380,
+                220,
+                64
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "clicker → upgrade-manager crosses ui-currency → currency-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "clicker → upgrade-manager crosses currency-manager → account-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "clicker → upgrade-manager crosses ui-upgrade-item → currency-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "clicker → upgrade-manager crosses purchase-usecase → currency-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "autoclicker → upgrade-manager crosses pp-currency-repo → i-currency-repo: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "currency-manager → account-manager crosses ui-upgrade-item → upgrade-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "currency-manager → account-manager crosses purchase-usecase → upgrade-manager: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "autoclicker → upgrade-manager needs 3 bends: move node autoclicker or upgrade-manager so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}
