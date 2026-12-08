@@ -168,7 +168,7 @@ pre-commit 훅은 스테이징한 파일만이 아니라 `Assets/01.Scripts` 전
 
 ## TDD 이슈 사이클
 
-`docs/features/{기능}/[issues.md](http://issues.md)`의 이슈는 한 이슈씩 이 순서로 만든다. N은 이슈 번호다.
+`Docs/features/{기능}/issues.md`의 이슈는 한 이슈씩 이 순서로 만든다. N은 이슈 번호다.
 
 1. `/test-scenarios N`: 시그니처와 테스트 시나리오를 정한다 (Skill)
 2. `/tdd-red N`: 실패하는 테스트와 stub을 쓴다 (Skill)
