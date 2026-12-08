@@ -14,6 +14,12 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     public IReadOnlyAttendance Attendance => _attendance;
     public DateTime Today => _dateProvider.Today;
+
+    // 보상 표가 규칙(7칸, 금액 0보다 큼)에 맞는지. 맞지 않으면 수령을 막는다.
+    public bool IsRewardTableValid { get; private set; }
+
+    // 보상 표의 칸 수. 표가 잘못됐을 때 출석 창이 보상이 있는 칸만 채우는 데 쓴다.
+    public int RewardCount => _rewardTable.Rewards.Count;
     public event Action OnAttendanceChanged;
 
     // 오늘 날짜를 다시 확인했으니 다시 그리라는 알림. 출석 기록은 바뀌지 않았으므로 저장하지 않는다.
@@ -26,6 +32,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         {
             throw new InvalidOperationException($"{nameof(AttendanceManager)}에 출석 보상 표가 연결되지 않았습니다.");
         }
+
+        // 보상 표의 칸 수와 금액을 검사한다. 틀리면 오류 로그만 남기고 게임은 계속한다.
+        IsRewardTableValid = ValidateRewardTable();
 
         // 오늘 날짜는 기기 시계로 정한다.
         _dateProvider = new DeviceDateProvider();
@@ -45,6 +54,30 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 로그인한 계정의 저장소를 만들고 저장된 기록을 불러온다.
         _repository = new PlayerPrefsAttendanceRepository(email);
         _attendance = _repository.Load();
+    }
+
+    private bool ValidateRewardTable()
+    {
+        // 칸 수가 한 바퀴 일수와 다르면 틀린 것으로 기록한다.
+        bool isValid = true;
+        int daysPerCycle = global::Attendance.DaysPerCycle;
+        if (RewardCount != daysPerCycle)
+        {
+            Debug.LogError($"[{nameof(AttendanceManager)}] 출석 보상 표의 칸 수가 {RewardCount}입니다. {daysPerCycle}칸이어야 합니다.");
+            isValid = false;
+        }
+
+        // 금액이 0 이하인 칸을 모두 찾아 일차와 금액을 남긴다.
+        for (int i = 0; i < RewardCount; i++)
+        {
+            double amount = _rewardTable.Rewards[i].Amount;
+            if (amount > 0) continue;
+            Debug.LogError($"[{nameof(AttendanceManager)}] 출석 보상 표의 {i + 1}일차 금액이 {amount}입니다. 0보다 커야 합니다.");
+            isValid = false;
+        }
+
+        // 모든 검사를 통과했는지 돌려준다.
+        return isValid;
     }
 
     private void OnApplicationPause(bool paused)
@@ -70,6 +103,9 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     public bool TryClaim()
     {
+        // 보상 표가 잘못됐으면 기록을 바꾸지 않고 실패한다.
+        if (!IsRewardTableValid) return false;
+
         // 오늘 받을 수 없으면 알리지 않고 실패한다.
         if (!_attendance.TryClaim(Today))
         {

@@ -3,8 +3,11 @@ public class ClaimAttendanceUseCase
 {
     public bool CanExecute()
     {
-        // 오늘 받을 수 있는지 출석 기록에 묻는다.
+        // 보상 표가 잘못됐으면 받을 수 없다.
         AttendanceManager manager = AttendanceManager.Instance;
+        if (!manager.IsRewardTableValid) return false;
+
+        // 오늘 받을 수 있는지 출석 기록에 묻는다.
         return manager.Attendance.CanClaim(manager.Today);
     }
 

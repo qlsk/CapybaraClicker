@@ -30,6 +30,7 @@ public class UI_AttendancePopup : MonoBehaviour
     // 받을 수 있을 때와 받은 뒤의 안내 문구.
     private const string ReadyMessage = "오늘 출석 보상을 받으세요.";
     private const string ClaimedMessage = "오늘 보상을 받았어요. 내일 또 오세요!";
+    private const string InvalidTableMessage = "출석 보상을 불러오지 못했습니다.";
 
     private readonly ClaimAttendanceUseCase _claimUseCase = new ClaimAttendanceUseCase();
     private Sequence _tween;
@@ -101,15 +102,30 @@ public class UI_AttendancePopup : MonoBehaviour
 
         // 칸마다 그 일차의 보상, 재화 아이콘, 받은 표시와 오늘 칸 표시를 채운다. 1번 칸이 1일차이고, 받은 칸 수보다 앞의 칸이 받은 칸이다.
         // 받을 수 있으면 받은 칸 수번째 인덱스의 칸이 오늘 칸이다.
+        // 보상 표가 잘못돼 보상이 없는 칸은 비운다.
         for (int i = 0; i < _slots.Length; i++)
         {
+            if (i >= manager.RewardCount)
+            {
+                _slots[i].ShowEmpty();
+                continue;
+            }
+
             AttendanceReward reward = manager.GetReward(i + 1);
             _slots[i].Show(reward, GetIcon(reward.Type), i < claimedCount, canClaim && i == claimedCount);
         }
 
         // 받을 수 있을 때만 받기 버튼을 켜고 안내 문구를 바꾼다.
         _claimButton.interactable = canClaim;
-        _messageText.text = canClaim ? ReadyMessage : ClaimedMessage;
+        // 보상 표가 잘못됐으면 불러오지 못했다고 알린다.
+        if (!manager.IsRewardTableValid)
+        {
+            _messageText.text = InvalidTableMessage;
+        }
+        else
+        {
+            _messageText.text = canClaim ? ReadyMessage : ClaimedMessage;
+        }
 
         // 받을 수 있을 때만 창의 반짝임 연출을 켠다.
         _readyGlow.SetActive(canClaim);

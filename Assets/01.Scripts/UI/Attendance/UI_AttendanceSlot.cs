@@ -26,7 +26,29 @@ public class UI_AttendanceSlot : MonoBehaviour
         // "+100 골드"처럼 금액과 재화 이름을 넣고, 재화 아이콘을 넣는다.
         _amountText.text = $"+{reward.Amount.ToFormattedString()} {GetCurrencyName(reward.Type)}";
         _coinImage.sprite = icon;
+        _coinImage.gameObject.SetActive(true);
 
+        // 오늘 칸 강조와 받은 표시를 켜고 끈다.
+        SetMarks(isClaimed, isReady);
+
+        // 받은 칸은 재화 아이콘을 흐리게, 나머지 칸은 또렷하게 둔다.
+        Color coinColor = _coinImage.color;
+        coinColor.a = isClaimed ? ClaimedCoinAlpha : 1f;
+        _coinImage.color = coinColor;
+    }
+
+    public void ShowEmpty()
+    {
+        // 보상이 없는 칸은 금액을 비우고 재화 아이콘을 끈다.
+        _amountText.text = string.Empty;
+        _coinImage.gameObject.SetActive(false);
+
+        // 강조와 받은 표시를 모두 끈다.
+        SetMarks(false, false);
+    }
+
+    private void SetMarks(bool isClaimed, bool isReady)
+    {
         // 받을 수 있는 오늘 칸만 강조, 노란 배경, 반짝임을 켜고 나머지 칸은 끈다. ReadyBg가 없는 칸(7일차)은 건너뛴다.
         _highlight.SetActive(isReady);
         if (_readyBg != null)
@@ -39,11 +61,6 @@ public class UI_AttendanceSlot : MonoBehaviour
         _check.SetActive(isClaimed);
         _doneCover.SetActive(isClaimed);
         _checkIcon.SetActive(isClaimed);
-
-        // 받은 칸은 재화 아이콘을 흐리게, 나머지 칸은 또렷하게 둔다.
-        Color coinColor = _coinImage.color;
-        coinColor.a = isClaimed ? ClaimedCoinAlpha : 1f;
-        _coinImage.color = coinColor;
     }
 
     private string GetCurrencyName(CurrencyType type)
