@@ -280,6 +280,7 @@
   - 1.UI: `UI_FeverGauge.Refresh`가 피버 중이면 `Fill`을 `RemainingRatio`로, `Percent`를 "MAX!"로 그리고 붉은 막을 켠다. 피버가 아니면 지금처럼 그리고 막을 끈다.
   - 붉은 막: `HUD.prefab` 루트의 첫 자식으로 `FeverTint`(Image)를 Unity Editor로 더한다. 화면 전체에 늘이고, 색은 빨강(255, 0, 0), 알파 0.25, `Raycast Target` 끔, 처음에는 꺼 둔다. 첫 자식이라 HUD의 다른 UI 뒤, 게임 화면 앞에 그려진다.
   - `UI_FeverGauge`에 `[SerializeField] private GameObject _screenTint`를 더하고, `HUD.prefab` 안의 `UI_FeverGauge` 인스턴스에서 `FeverTint`를 연결한다.
+  - 게이지 막대 그림: 피버 중에는 `Fill`의 그림을 이미 있는 `FeverGaugeFill_Fever.png`(주황→노랑 그라데이션)로, 피버가 아니면 `Main_FeverGaugeFill.png`(초록)로 바꾼다. `UI_FeverGauge`의 `[SerializeField] private Sprite _normalFillSprite`, `_feverFillSprite`로 받는다.
 - **Alternatives**
   - 이벤트를 나눠 시간 전용 이벤트(`OnFeverTick`)를 두기: 고르지 않았다. 구독자가 하나이고 다시 읽는 값이 같아 나눌 이유가 없다(ADR-5와 같은 까닭).
   - 붉은 막을 따로 구독하는 화면 스크립트로 두기: 고르지 않았다. 켜고 끄는 조건이 게이지와 같아 `UI_FeverGauge` 하나로 충분하다.

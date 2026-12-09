@@ -241,12 +241,13 @@
 
 - 4.Domain: `IReadOnlyFever`와 `Fever`에 `float RemainingRatio`(남은 피버 시간 ÷ 피버 지속 시간, 피버가 아니면 0)를 더한다. 충전 규칙과 `ChargeRatio`·`ChargePercent`는 바꾸지 않는다.
 - 3.Manager: `FeverManager.Update`가 `Tick` 뒤에 피버 중이거나 `IsActive`가 바뀌었으면 `OnFeverChanged`를 알린다. 피버가 아닐 때는 알리지 않는다.
-- 1.UI: `UI_FeverGauge`에 `[SerializeField] private GameObject _screenTint`를 더한다. `Refresh`는
-  - 피버 중: `Fill.fillAmount = RemainingRatio`, `Percent`는 "MAX!", `_screenTint` 켬
-  - 피버가 아님: 지금처럼 `ChargeRatio`와 "n%", `_screenTint` 끔
+- 1.UI: `UI_FeverGauge`에 `[SerializeField] private GameObject _screenTint`, `Sprite _normalFillSprite`, `Sprite _feverFillSprite`를 더한다. `Refresh`는
+  - 피버 중: `Fill.sprite = _feverFillSprite`, `Fill.fillAmount = RemainingRatio`, `Percent`는 "MAX!", `_screenTint` 켬
+  - 피버가 아님: `Fill.sprite = _normalFillSprite`, 지금처럼 `ChargeRatio`와 "n%", `_screenTint` 끔
 - 프리팹 (Unity Editor로 고친다):
   - `HUD.prefab` 루트의 첫 자식으로 `FeverTint`(Image)를 더한다. 화면 전체에 늘이고(앵커 0~1, 여백 0), 색 빨강(255, 0, 0)·알파 0.25, `Raycast Target` 끔, 처음에는 꺼 둔다.
   - `HUD.prefab` 안의 `UI_FeverGauge` 인스턴스의 `_screenTint`에 `FeverTint`를 연결한다.
+  - `UI_FeverGauge.prefab`의 `_normalFillSprite`에 `Assets/03_Sprite/UI/Main/Main_FeverGaugeFill.png`(초록), `_feverFillSprite`에 `FeverGaugeFill_Fever.png`(주황→노랑 그라데이션)를 연결한다.
 - 넣지 않는 것: 남은 시간 숫자 표시, 트윈, 사운드, 피버가 아닐 때 충전이 줄어드는 감소.
 
 ### 완료 조건
@@ -273,13 +274,13 @@
   Then 게임 화면이 원래 색이고, `Percent`는 "n%"다.
 - Given 게이지가 "98%"일 때
   When 카피바라를 1번 누르면
-  Then 화면이 반투명하게 붉어지고, `Fill`이 가득 차고, `Percent`가 "MAX!"가 되며 「FEVER MODE」 배너가 켜진다.
+  Then 화면이 반투명하게 붉어지고, `Fill`이 주황 그라데이션 막대로 바뀌어 가득 차고, `Percent`가 "MAX!"가 되며 「FEVER MODE」 배너가 켜진다.
 - Given 피버가 방금 시작됐을 때
   When 7초 동안 지켜보면
   Then `Fill`이 끊김 없이 줄어들어 3.5초쯤 절반이 되고, 그동안 `Percent`는 "MAX!" 그대로다.
 - Given 피버가 방금 시작됐을 때
   When 7초가 지나면
-  Then 붉은 막이 꺼지고, 배너가 꺼지며, `Percent`가 "0%", `Fill`이 비어 있다.
+  Then 붉은 막이 꺼지고, 배너가 꺼지며, `Percent`가 "0%", `Fill`이 비어 있다. 다시 누르면 초록 막대로 찬다.
 - Given 피버 중일 때
   When HUD의 출석 버튼과 카피바라를 누르면
   Then 붉은 막에 막히지 않고 둘 다 눌린다. HUD의 버튼과 글자는 붉은 막 위에 보인다.
