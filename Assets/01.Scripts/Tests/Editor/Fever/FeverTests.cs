@@ -1,0 +1,74 @@
+using NUnit.Framework;
+
+// 피버 게이지가 직접 누름마다 차고 필요 누름 수를 넘지 않는지 확인하는 테스트.
+public class FeverTests
+{
+    private static FeverSpec DefaultSpec() => new FeverSpec(50, 7f, 2);
+
+    [Test]
+    public void 새_피버는_충전_0_비율_0_퍼센트_0이다()
+    {
+        // 준비: 50·7·2 기획 값으로 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 확인: 충전 횟수, 비율, 퍼센트가 모두 0이다.
+        Assert.That(fever.ChargeCount, Is.EqualTo(0));
+        Assert.That(fever.ChargeRatio, Is.EqualTo(0f));
+        Assert.That(fever.ChargePercent, Is.EqualTo(0));
+    }
+
+    [Test]
+    public void 한_번_충전하면_충전_1_비율_0_02_퍼센트_2다()
+    {
+        // 준비: 필요 누름 수 50인 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 1번 충전한다.
+        fever.Charge();
+
+        // 확인: 충전 1, 비율 0.02, 퍼센트 2다.
+        Assert.That(fever.ChargeCount, Is.EqualTo(1));
+        Assert.That(fever.ChargeRatio, Is.EqualTo(0.02f).Within(0.0001f));
+        Assert.That(fever.ChargePercent, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void 마흔아홉_번_충전하면_퍼센트_98이다()
+    {
+        // 준비: 필요 누름 수 50인 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 49번 충전한다.
+        for (int i = 0; i < 49; i++) fever.Charge();
+
+        // 확인: 퍼센트 98이다.
+        Assert.That(fever.ChargePercent, Is.EqualTo(98));
+    }
+
+    [Test]
+    public void 예순_번_충전해도_충전_50_퍼센트_100에서_멈춘다()
+    {
+        // 준비: 필요 누름 수 50인 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 60번 충전한다.
+        for (int i = 0; i < 60; i++) fever.Charge();
+
+        // 확인: 필요 누름 수를 넘지 않는다.
+        Assert.That(fever.ChargeCount, Is.EqualTo(50));
+        Assert.That(fever.ChargePercent, Is.EqualTo(100));
+    }
+
+    [Test]
+    public void 필요_누름_수_30에서_한_번_충전하면_퍼센트_3이다()
+    {
+        // 준비: 필요 누름 수 30인 피버를 만든다.
+        Fever fever = new Fever(new FeverSpec(30, 7f, 2));
+
+        // 실행: 1번 충전한다.
+        fever.Charge();
+
+        // 확인: 3.33을 버린 3이다.
+        Assert.That(fever.ChargePercent, Is.EqualTo(3));
+    }
+}

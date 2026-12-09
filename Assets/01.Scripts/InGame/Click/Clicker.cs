@@ -36,6 +36,9 @@ public class Clicker : MonoBehaviour
         {
             ClickInfo clickInfo = new ClickInfo(UpgradeManager.Instance.ClickPower, worldPosition, ClickType.Manual);
             capybara.Hit(clickInfo);
+
+            // 직접 눌러 맞혔으므로 대미지를 정한 뒤 피버 게이지를 채운다.
+            FeverManager.Instance.Charge();
         }
     }
 }
