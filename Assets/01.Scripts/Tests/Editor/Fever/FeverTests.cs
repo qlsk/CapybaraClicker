@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-// 피버 게이지가 직접 누름마다 차고 필요 누름 수를 넘지 않는지 확인하는 테스트.
+// 피버 게이지가 직접 누름마다 차고, 가득 차면 피버가 시작되어 배율이 바뀌는지 확인하는 테스트.
 public class FeverTests
 {
     private static FeverSpec DefaultSpec() => new FeverSpec(50, 7f, 2);
@@ -70,5 +70,62 @@ public class FeverTests
 
         // 확인: 3.33을 버린 3이다.
         Assert.That(fever.ChargePercent, Is.EqualTo(3));
+    }
+
+    [Test]
+    public void 새_피버는_피버_중이_아니고_남은_시간_0_배율_1이다()
+    {
+        // 준비: 50·7·2 기획 값으로 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 확인: 피버 중이 아니고 남은 시간 0, 대미지 배율 1이다.
+        Assert.That(fever.IsActive, Is.False);
+        Assert.That(fever.RemainingTime, Is.EqualTo(0f));
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 마흔아홉_번_충전하면_피버_중이_아니고_배율_1이다()
+    {
+        // 준비: 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 49번 충전한다.
+        for (int i = 0; i < 49; i++) fever.Charge();
+
+        // 확인: 아직 피버가 아니고 배율 1이다.
+        Assert.That(fever.IsActive, Is.False);
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 쉰_번_충전하면_피버_중이고_퍼센트_100_남은_시간_7_배율_2다()
+    {
+        // 준비: 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 50번 충전한다.
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 확인: 피버가 시작되어 퍼센트 100, 남은 시간 7, 배율 2다.
+        Assert.That(fever.IsActive, Is.True);
+        Assert.That(fever.ChargePercent, Is.EqualTo(100));
+        Assert.That(fever.RemainingTime, Is.EqualTo(7f));
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void 피버_중에_한_번_더_충전해도_충전_50_남은_시간_7_그대로다()
+    {
+        // 준비: 50번 충전해 피버 중인 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 1번 더 충전한다.
+        fever.Charge();
+
+        // 확인: 충전 횟수와 남은 시간이 그대로다.
+        Assert.That(fever.ChargeCount, Is.EqualTo(50));
+        Assert.That(fever.RemainingTime, Is.EqualTo(7f));
     }
 }

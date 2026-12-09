@@ -4,4 +4,7 @@ public interface IReadOnlyFever
     int ChargeCount { get; }
     float ChargeRatio { get; }
     int ChargePercent { get; }
+    float RemainingTime { get; }
+    bool IsActive { get; }
+    double DamageMultiplier { get; }
 }

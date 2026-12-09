@@ -31,10 +31,11 @@ public class Clicker : MonoBehaviour
             return;
         }
 
-        // Collider2D에 카피바라가 붙어 있으면 클릭 정보를 만들어 때린다.
+        // Collider2D에 카피바라가 붙어 있으면 피버 배율을 곱한 대미지로 클릭 정보를 만들어 때린다.
         if (hitCollider.TryGetComponent(out Capybara capybara))
         {
-            ClickInfo clickInfo = new ClickInfo(UpgradeManager.Instance.ClickPower, worldPosition, ClickType.Manual);
+            double damage = UpgradeManager.Instance.ClickPower * FeverManager.Instance.DamageMultiplier;
+            ClickInfo clickInfo = new ClickInfo(damage, worldPosition, ClickType.Manual);
             capybara.Hit(clickInfo);
 
             // 직접 눌러 맞혔으므로 대미지를 정한 뒤 피버 게이지를 채운다.

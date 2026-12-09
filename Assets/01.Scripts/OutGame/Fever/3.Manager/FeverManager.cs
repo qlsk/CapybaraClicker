@@ -12,6 +12,9 @@ public class FeverManager : SingletonBehaviour<FeverManager>
 
     public IReadOnlyFever Fever => _fever;
 
+    // 공격 대미지에 곱할 배율. 피버 중이면 피버 배율, 아니면 1.
+    public double DamageMultiplier => _fever.DamageMultiplier;
+
     protected override void OnAwake()
     {
         // 기획 값이 연결되지 않았으면 만들 수 없다.

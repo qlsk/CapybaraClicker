@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// HUD의 피버 게이지. FeverManager의 충전 상태를 Fill과 퍼센트 글자로 그린다.
+// HUD의 피버 게이지. FeverManager의 충전 상태를 Fill과 퍼센트 글자로, 피버 중임을 배너로 그린다.
 public class UI_FeverGauge : MonoBehaviour
 {
     [SerializeField] private Image _fill;
@@ -30,7 +30,7 @@ public class UI_FeverGauge : MonoBehaviour
         _fill.fillAmount = fever.ChargeRatio;
         _percentText.text = $"{fever.ChargePercent}%";
 
-        // 피버는 아직 시작하지 않으므로 배너는 끈다.
-        _banner.SetActive(false);
+        // 피버 중이면 배너를 켜고 아니면 끈다.
+        _banner.SetActive(fever.IsActive);
     }
 }
