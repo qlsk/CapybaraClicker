@@ -41,6 +41,8 @@ public class Fever : IReadOnlyFever
 
     // 피버가 끝날 때까지 남은 초. 피버가 아니면 0.
     public float RemainingTime { get; private set; }
+    // 남은 피버 시간 ÷ 피버 지속 시간. 0~1. 피버가 아니면 남은 시간이 0이라 0이다.
+    public float RemainingRatio => RemainingTime / _spec.Duration;
 
     // 남은 피버 시간이 있으면 피버 중이다.
     public bool IsActive => RemainingTime > 0f;

@@ -249,4 +249,55 @@ public class FeverTests
         // 실행과 확인: 예외 없이 만들어진다.
         Assert.DoesNotThrow(() => new Fever(spec));
     }
+
+    [Test]
+    public void 새_Fever는_남은_시간_비율이_0이다()
+    {
+        // 준비: 기본 기획 값으로 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행과 확인: 아무것도 하지 않으면 남은 시간 비율 0이다.
+        Assert.That(fever.RemainingRatio, Is.EqualTo(0f));
+    }
+
+    [Test]
+    public void 피버가_시작되면_남은_시간_비율이_1이다()
+    {
+        // 준비: 기본 기획 값으로 새 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+
+        // 실행: 50번 충전한다.
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 확인: 남은 시간 비율 1이다.
+        Assert.That(fever.RemainingRatio, Is.EqualTo(1f));
+    }
+
+    [Test]
+    public void 피버_중_3_5초가_지나면_남은_시간_비율이_0_5다()
+    {
+        // 준비: 50번 충전해 피버 중으로 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 3.5초가 지난다.
+        fever.Tick(3.5f);
+
+        // 확인: 남은 시간 비율 0.5다.
+        Assert.That(fever.RemainingRatio, Is.EqualTo(0.5f).Within(0.0001f));
+    }
+
+    [Test]
+    public void 피버_중_7초가_지나면_남은_시간_비율이_0이다()
+    {
+        // 준비: 50번 충전해 피버 중으로 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 7초가 지난다.
+        fever.Tick(7f);
+
+        // 확인: 남은 시간 비율 0이다.
+        Assert.That(fever.RemainingRatio, Is.EqualTo(0f));
+    }
 }

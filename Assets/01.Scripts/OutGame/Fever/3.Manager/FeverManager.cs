@@ -35,8 +35,8 @@ public class FeverManager : SingletonBehaviour<FeverManager>
         // 지난 게임 시간만큼 남은 피버 시간을 줄인다.
         _fever.Tick(Time.deltaTime);
 
-        // 피버가 끝나 상태가 달라졌을 때만 알린다. 매 프레임 알리지 않는다.
-        if (_fever.IsActive != wasActive) OnFeverChanged?.Invoke();
+        // 피버 중이면 줄어드는 게이지를 그리도록 매 프레임 알리고, 피버가 끝난 프레임에도 알린다.
+        if (_fever.IsActive || _fever.IsActive != wasActive) OnFeverChanged?.Invoke();
     }
 
     public void Charge()
