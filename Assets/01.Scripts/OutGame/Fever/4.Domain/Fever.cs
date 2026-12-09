@@ -1,3 +1,5 @@
+using System;
+
 // 피버 게이지의 충전 횟수와 남은 피버 시간을 들고 충전·피버 시작·끝 규칙을 지키는 엔티티.
 public class Fever : IReadOnlyFever
 {
@@ -5,6 +7,24 @@ public class Fever : IReadOnlyFever
 
     public Fever(FeverSpec spec)
     {
+        // 필요 누름 수는 1 이상이어야 한다.
+        if (spec.RequiredClicks < 1)
+        {
+            throw new ArgumentException($"피버 필요 누름 수가 {spec.RequiredClicks}입니다. 1 이상이어야 합니다.", nameof(spec));
+        }
+
+        // 지속 시간은 0보다 커야 한다.
+        if (!(spec.Duration > 0f))
+        {
+            throw new ArgumentException($"피버 지속 시간이 {spec.Duration}입니다. 0보다 커야 합니다.", nameof(spec));
+        }
+
+        // 배율은 1 이상이어야 한다.
+        if (!(spec.Multiplier >= 1))
+        {
+            throw new ArgumentException($"피버 배율이 {spec.Multiplier}입니다. 1 이상이어야 합니다.", nameof(spec));
+        }
+
         // 기획 값을 들고 충전 0, 피버 아님으로 시작한다.
         _spec = spec;
         ChargeCount = 0;

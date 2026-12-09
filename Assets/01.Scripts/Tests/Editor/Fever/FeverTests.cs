@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 
 // 피버 게이지가 직접 누름마다 차고, 가득 차면 피버가 시작되어 배율이 바뀌는지 확인하는 테스트.
@@ -207,5 +208,45 @@ public class FeverTests
         // 확인: 다시 피버 중이고 남은 시간 7이다.
         Assert.That(fever.IsActive, Is.True);
         Assert.That(fever.RemainingTime, Is.EqualTo(7f));
+    }
+
+    [Test]
+    public void 필요_누름_수_0으로_만들면_ArgumentException을_던진다()
+    {
+        // 준비: 필요 누름 수 0, 지속 시간 7, 배율 2인 기획 값을 만든다.
+        FeverSpec spec = new FeverSpec(0, 7f, 2);
+
+        // 실행과 확인: 피버를 만들면 ArgumentException이 난다.
+        Assert.Throws<ArgumentException>(() => new Fever(spec));
+    }
+
+    [Test]
+    public void 지속_시간_0으로_만들면_ArgumentException을_던진다()
+    {
+        // 준비: 필요 누름 수 50, 지속 시간 0, 배율 2인 기획 값을 만든다.
+        FeverSpec spec = new FeverSpec(50, 0f, 2);
+
+        // 실행과 확인: 피버를 만들면 ArgumentException이 난다.
+        Assert.Throws<ArgumentException>(() => new Fever(spec));
+    }
+
+    [Test]
+    public void 배율_0_5로_만들면_ArgumentException을_던진다()
+    {
+        // 준비: 필요 누름 수 50, 지속 시간 7, 배율 0.5인 기획 값을 만든다.
+        FeverSpec spec = new FeverSpec(50, 7f, 0.5);
+
+        // 실행과 확인: 피버를 만들면 ArgumentException이 난다.
+        Assert.Throws<ArgumentException>(() => new Fever(spec));
+    }
+
+    [Test]
+    public void 필요_누름_수_1_지속_시간_0_1_배율_1이면_예외_없이_만들어진다()
+    {
+        // 준비: 조건의 경계인 1·0.1·1 기획 값을 만든다.
+        FeverSpec spec = new FeverSpec(1, 0.1f, 1);
+
+        // 실행과 확인: 예외 없이 만들어진다.
+        Assert.DoesNotThrow(() => new Fever(spec));
     }
 }
