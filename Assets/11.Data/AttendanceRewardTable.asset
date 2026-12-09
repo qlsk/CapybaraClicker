@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AttendanceRewardTable
   m_EditorClassIdentifier: Assembly-CSharp::AttendanceRewardTableSO
   _rewards:
-  - _type: 0
+  - _type: 1
     _amount: 100
   - _type: 0
     _amount: 100
