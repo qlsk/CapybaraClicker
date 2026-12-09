@@ -1,4 +1,4 @@
-// 피버 게이지의 충전 횟수와 남은 피버 시간을 들고 충전·피버 시작 규칙을 지키는 엔티티.
+// 피버 게이지의 충전 횟수와 남은 피버 시간을 들고 충전·피버 시작·끝 규칙을 지키는 엔티티.
 public class Fever : IReadOnlyFever
 {
     private readonly FeverSpec _spec;
@@ -38,5 +38,21 @@ public class Fever : IReadOnlyFever
 
         // 필요 누름 수에 닿으면 피버를 시작한다.
         if (ChargeCount >= _spec.RequiredClicks) RemainingTime = _spec.Duration;
+    }
+
+    public void Tick(float deltaTime)
+    {
+        // 피버가 아니면 아무것도 하지 않는다.
+        if (!IsActive) return;
+
+        // 지난 시간만큼 남은 피버 시간을 줄인다.
+        RemainingTime -= deltaTime;
+
+        // 아직 남았으면 피버를 이어 간다.
+        if (RemainingTime > 0f) return;
+
+        // 다 지났으면 넘친 시간은 버리고 피버를 끝낸 뒤 게이지를 비운다.
+        RemainingTime = 0f;
+        ChargeCount = 0;
     }
 }

@@ -128,4 +128,84 @@ public class FeverTests
         Assert.That(fever.ChargeCount, Is.EqualTo(50));
         Assert.That(fever.RemainingTime, Is.EqualTo(7f));
     }
+
+    [Test]
+    public void 피버_시작_후_6_9초가_지나면_아직_피버_중이고_배율_2다()
+    {
+        // 준비: 50번 충전해 피버 중인 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 6.9초가 지난다.
+        fever.Tick(6.9f);
+
+        // 확인: 아직 피버 중이고 배율 2다.
+        Assert.That(fever.IsActive, Is.True);
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(2));
+    }
+
+    [Test]
+    public void 피버_시작_후_7초가_지나면_피버가_끝나고_충전_0_퍼센트_0_남은_시간_0_배율_1이다()
+    {
+        // 준비: 50번 충전해 피버 중인 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 7초가 지난다.
+        fever.Tick(7f);
+
+        // 확인: 피버가 끝나고 게이지가 비었다.
+        Assert.That(fever.IsActive, Is.False);
+        Assert.That(fever.ChargeCount, Is.EqualTo(0));
+        Assert.That(fever.ChargePercent, Is.EqualTo(0));
+        Assert.That(fever.RemainingTime, Is.EqualTo(0f));
+        Assert.That(fever.DamageMultiplier, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void 피버_중_한_번에_10초가_지나면_피버가_끝나고_충전_0_남은_시간_0이다()
+    {
+        // 준비: 50번 충전해 피버 중인 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 실행: 한 번에 10초가 지난다.
+        fever.Tick(10f);
+
+        // 확인: 피버가 끝나고, 넘친 3초는 버려 남은 시간이 0이다.
+        Assert.That(fever.IsActive, Is.False);
+        Assert.That(fever.ChargeCount, Is.EqualTo(0));
+        Assert.That(fever.RemainingTime, Is.EqualTo(0f));
+    }
+
+    [Test]
+    public void 피버가_아닐_때_5초가_지나도_충전_20_남은_시간_0_그대로다()
+    {
+        // 준비: 20번 충전해 피버가 아닌 피버를 만든다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 20; i++) fever.Charge();
+
+        // 실행: 5초가 지난다.
+        fever.Tick(5f);
+
+        // 확인: 아무것도 바뀌지 않는다.
+        Assert.That(fever.ChargeCount, Is.EqualTo(20));
+        Assert.That(fever.RemainingTime, Is.EqualTo(0f));
+    }
+
+    [Test]
+    public void 피버가_끝난_뒤_다시_50번_충전하면_다시_피버_중이고_남은_시간_7이다()
+    {
+        // 준비: 피버를 시작해 7초를 지나 끝낸다.
+        Fever fever = new Fever(DefaultSpec());
+        for (int i = 0; i < 50; i++) fever.Charge();
+        fever.Tick(7f);
+
+        // 실행: 다시 50번 충전한다.
+        for (int i = 0; i < 50; i++) fever.Charge();
+
+        // 확인: 다시 피버 중이고 남은 시간 7이다.
+        Assert.That(fever.IsActive, Is.True);
+        Assert.That(fever.RemainingTime, Is.EqualTo(7f));
+    }
 }

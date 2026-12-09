@@ -27,6 +27,18 @@ public class FeverManager : SingletonBehaviour<FeverManager>
         _fever = new Fever(_spec.Spec);
     }
 
+    private void Update()
+    {
+        // 시간을 넘기기 전의 피버 여부를 기억해 둔다.
+        bool wasActive = _fever.IsActive;
+
+        // 지난 게임 시간만큼 남은 피버 시간을 줄인다.
+        _fever.Tick(Time.deltaTime);
+
+        // 피버가 끝나 상태가 달라졌을 때만 알린다. 매 프레임 알리지 않는다.
+        if (_fever.IsActive != wasActive) OnFeverChanged?.Invoke();
+    }
+
     public void Charge()
     {
         // 게이지를 한 칸 채운다.
