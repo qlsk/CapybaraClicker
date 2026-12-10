@@ -1,10 +1,14 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 // 출석 보상 표와 출석 기록을 들고, 일차별 보상을 알려 주고 수령을 처리하고, 앱이 돌아오면 다시 그리라고 알리는 매니저.
 public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 {
-    [SerializeField] private AttendanceRewardTableSO _rewardTable;
+    [SerializeField] private AttendanceRewardLoader _attendanceRewardLoader;
+
+    // 로더가 받아 온 보상 표. 받기 전에는 빈 표다.
+    private IReadOnlyList<AttendanceReward> _rewardTable = Array.Empty<AttendanceReward>();
 
     private Attendance _attendance;
     private IDateProvider _dateProvider;
@@ -19,7 +23,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     public bool IsRewardTableValid { get; private set; }
 
     // 보상 표의 칸 수. 표가 잘못됐을 때 출석 창이 보상이 있는 칸만 채우는 데 쓴다.
-    public int RewardCount => _rewardTable.Rewards.Count;
+    public int RewardCount => _rewardTable.Count;
     public event Action OnAttendanceChanged;
 
     // 오늘 날짜를 다시 확인했으니 다시 그리라는 알림. 출석 기록은 바뀌지 않았으므로 저장하지 않는다.
@@ -27,14 +31,21 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
 
     protected override void OnAwake()
     {
-        // 보상 표가 연결되지 않았으면 보상을 알려 줄 수 없다.
-        if (_rewardTable == null)
-        {
-            throw new InvalidOperationException($"{nameof(AttendanceManager)}에 출석 보상 표가 연결되지 않았습니다.");
-        }
+        // // 보상 표가 연결되지 않았으면 보상을 알려 줄 수 없다.
+        // if (_rewardTable == null)
+        // {
+        //     throw new InvalidOperationException($"{nameof(AttendanceManager)}에 출석 보상 표가 연결되지 않았습니다.");
+        // }
 
-        // 보상 표의 칸 수와 금액을 검사한다. 틀리면 오류 로그만 남기고 게임은 계속한다.
-        IsRewardTableValid = ValidateRewardTable();
+        // 보상 표는 로더가 받아 오면 검사한다. 로더가 없으면 표가 비어 수령이 막힌다.
+        if (_attendanceRewardLoader != null)
+        {
+            _attendanceRewardLoader.OnLoaded += HandleRewardTableLoaded;
+        }
+        else
+        {
+            Debug.LogError($"[{nameof(AttendanceManager)}] 출석 보상 로더가 연결되지 않았습니다.");
+        }
 
         // 오늘 날짜는 기기 시계로 정한다.
         _dateProvider = new DeviceDateProvider();
@@ -56,6 +67,23 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         _attendance = _repository.Load();
     }
 
+    protected override void OnDestroy()
+    {
+        // 싱글톤 등록을 풀고 로더 알림 구독을 해제한다.
+        base.OnDestroy();
+        if (_attendanceRewardLoader != null) _attendanceRewardLoader.OnLoaded -= HandleRewardTableLoaded;
+    }
+
+    private void HandleRewardTableLoaded()
+    {
+        // 로더가 받아 온 표를 들고 칸 수와 금액을 검사한다. 틀리면 오류 로그만 남기고 게임은 계속한다.
+        _rewardTable = _attendanceRewardLoader.RewardTable;
+        IsRewardTableValid = ValidateRewardTable();
+
+        // 표가 늦게 왔으니 출석 화면을 다시 그리라고 알린다. 출석 기록은 그대로라 저장 알림은 쓰지 않는다.
+        OnTodayRefreshed?.Invoke();
+    }
+
     private bool ValidateRewardTable()
     {
         // 칸 수가 한 바퀴 일수와 다르면 틀린 것으로 기록한다.
@@ -70,7 +98,7 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
         // 금액이 0 이하인 칸을 모두 찾아 일차와 금액을 남긴다.
         for (int i = 0; i < RewardCount; i++)
         {
-            double amount = _rewardTable.Rewards[i].Amount;
+            double amount = _rewardTable[i].Amount;
             if (amount > 0) continue;
             Debug.LogError($"[{nameof(AttendanceManager)}] 출석 보상 표의 {i + 1}일차 금액이 {amount}입니다. 0보다 커야 합니다.");
             isValid = false;
@@ -92,13 +120,13 @@ public class AttendanceManager : SingletonBehaviour<AttendanceManager>
     public AttendanceReward GetReward(int day)
     {
         // 일차는 1부터 세므로 1보다 작거나 표의 칸 수보다 크면 막는다.
-        if (day < 1 || day > _rewardTable.Rewards.Count)
+        if (day < 1 || day > _rewardTable.Count)
         {
-            throw new ArgumentOutOfRangeException(nameof(day), day, $"일차는 1부터 {_rewardTable.Rewards.Count}까지입니다.");
+            throw new ArgumentOutOfRangeException(nameof(day), day, $"일차는 1부터 {_rewardTable.Count}까지입니다.");
         }
 
         // 1일차가 0번 칸이므로 하나 빼서 돌려준다.
-        return _rewardTable.Rewards[day - 1];
+        return _rewardTable[day - 1];
     }
 
     public bool TryClaim()
