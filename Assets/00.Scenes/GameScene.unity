@@ -719,6 +719,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &621941281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621941282}
+  - component: {fileID: 621941283}
+  m_Layer: 0
+  m_Name: AttendanceRewardLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &621941282
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621941281}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 885441910}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &621941283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621941281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1fb05cc3cc140fea1314426a797b8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttendanceRewardLoader
+  _url: http://10.20.0.26:8000/tables/attendance_reward
 --- !u!1 &656810440 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8063022997065258594, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
@@ -819,6 +864,7 @@ Transform:
   - {fileID: 318047721}
   - {fileID: 1795196505}
   - {fileID: 1757449560}
+  - {fileID: 621941282}
   - {fileID: 145781870}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1736,7 +1782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49722c2305b7a65468e9f45bc62eb1fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttendanceManager
-  _rewardTable: {fileID: 11400000, guid: b7211ab732e6f02448b1fe830e75f801, type: 2}
+  _attendanceRewardLoader: {fileID: 621941283}
 --- !u!114 &1791149014 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2597429870666430345, guid: 4148a10d4c4224a28b36666a1b36e393, type: 3}
