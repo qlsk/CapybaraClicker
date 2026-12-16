@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -11,17 +11,19 @@ public static class ServerApi
 
     // GetAsync("/tables/attendance_reward")
     // GetAsync("/calculate/add?number1=1&number2=2")
-    public static async Task<ServerResponse> GetAsync(string path)
+    public static async UniTask<ServerResponse> GetAsync(string path)
     {
         // 주소로 GET 요청을 만든다. using이 끝나면 요청이 잡고 있던 메모리를 돌려준다
         using (UnityWebRequest request = UnityWebRequest.Get(BaseUrl + path))
         {
             // 요청을 보내고 답이 올 때까지 기다린다. 그동안 게임은 멈추지 않는다
-            await request.SendWebRequest();
-
-            if (request.result != UnityWebRequest.Result.Success)
+            try
             {
-                Debug.LogError($"서버 요청에 실패했습니다: {path}, {request.error}");
+                await request.SendWebRequest();
+            }
+            catch (UnityWebRequestException exception)
+            {
+                Debug.LogError($"서버 요청에 실패했습니다: {path}, {exception.Error}");
             }
 
             // 성공이든 실패든 상태 코드와 본문을 돌려준다. 서버에 닿지 못했으면 상태 코드가 0이다
@@ -30,7 +32,7 @@ public static class ServerApi
     }
 
     // GetAsync("/calculate/add", parameters) → /calculate/add?number1=1&number2=2
-    public static Task<ServerResponse> GetAsync(string path, Dictionary<string, string> parameters)
+    public static UniTask<ServerResponse> GetAsync(string path, Dictionary<string, string> parameters)
     {
         foreach (var pair in parameters)
         {
