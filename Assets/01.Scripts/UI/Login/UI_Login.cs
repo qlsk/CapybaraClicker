@@ -94,7 +94,7 @@ public class UI_Login : MonoBehaviour
         _loginButton.interactable = !_isLoading && _logInOrRegisterUseCase.CanExecute(email, password);
     }
 
-    private void OnLoginButtonClicked()
+    private async void OnLoginButtonClicked()
     {
         // 불러오는 중이거나 입력이 규칙에 맞지 않으면 아무것도 하지 않는다.
         if (_isLoading || !_logInOrRegisterUseCase.CanExecute(_emailInput.text, _passwordInput.text))
@@ -103,11 +103,15 @@ public class UI_Login : MonoBehaviour
         }
 
         // 두 칸의 글자를 유스케이스에 넘겨 가입이나 로그인을 한다.
-        AuthResult result = _logInOrRegisterUseCase.Execute(_emailInput.text, _passwordInput.text);
+        AuthResult result = await _logInOrRegisterUseCase.Execute(_emailInput.text, _passwordInput.text);
+
+        if (this == null) return;
 
         // 실패하면 이유를 안내 글에 보여 준다.
         if (!result.IsSuccess)
         {
+            _isLoading = false;
+            _loginButton.interactable = true;
             _messageText.text = GetFailMessage(result.FailReason);
             return;
         }
