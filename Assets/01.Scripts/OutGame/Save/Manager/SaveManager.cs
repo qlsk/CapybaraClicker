@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 // 게임 데이터를 언제 저장할지 정하는 매니저. 바뀐 것이 있으면 일정 간격마다, 그리고 앱이 백그라운드로 가거나 꺼질 때 저장하고, 출석 보상을 받으면 바로 저장한다.
@@ -81,6 +82,10 @@ public class SaveManager : SingletonBehaviour<SaveManager>
         CurrencyManager.Instance.Save();
         AttendanceManager.Instance.Save();
         UpgradeManager.Instance.Save();
+
+        // 재화와 업그레이드를 모두 담은 진행 데이터를 서버에 한 번만 보낸다. LoginScene을 거치지 않았으면 매니저가 없다.
+        PlayerDataManager playerDataManager = PlayerDataManager.Instance;
+        if (playerDataManager != null) playerDataManager.SaveAsync().Forget();
 
         // 모두 저장했으므로 표시를 끈다.
         _isDirty = false;

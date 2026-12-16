@@ -39,4 +39,13 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
             }
         }
     }
+
+    public async UniTask SaveAsync()
+    {
+        // 불러온 저장소가 없으면 보낼 것이 없다.
+        if (_repository == null) return;
+
+        // 재화와 업그레이드가 함께 담긴 진행 데이터를 서버에 한 번 보낸다.
+        await _repository.SendAsync();
+    }
 }

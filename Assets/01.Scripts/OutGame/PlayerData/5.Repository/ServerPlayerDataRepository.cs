@@ -39,8 +39,8 @@ public class ServerPlayerDataRepository : ICurrencyRepository, IUpgradeRepositor
 
     public void Save(Currency currency)
     {
+        // 메모리의 진행 데이터만 바꾼다. 서버로 보내는 일은 PlayerDataManager가 한 번에 한다.
         _data.currencies[currency.Type] = currency.Amount;
-        SendAsync().Forget();
     }
 
     public Upgrade Load(UpgradeSpec spec)
@@ -53,7 +53,7 @@ public class ServerPlayerDataRepository : ICurrencyRepository, IUpgradeRepositor
 
     public void Save(Upgrade upgrade)
     {
+        // 메모리의 진행 데이터만 바꾼다. 서버로 보내는 일은 PlayerDataManager가 한 번에 한다.
         _data.upgrades[upgrade.Type] = upgrade.Level;
-        SendAsync().Forget();
     }
 }
