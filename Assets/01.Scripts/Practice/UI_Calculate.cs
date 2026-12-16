@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -51,8 +52,11 @@ public class UI_Calculate : MonoBehaviour
             return;
         }
 
-        // 2. 받은 결과를 화면에 넣는다
-        _resultText.text = result;
+        // JSON 글자를 읽어(파싱) 키로 값을 꺼낼 수 있는 객체로 바꾼다
+        JObject json = JObject.Parse(result);
+
+        // "result" 키의 값을 꺼내 화면에 넣는다
+        _resultText.text = json["result"].ToString();
     }
 
     // 서버에 두 수를 보내고, 받은 계산 결과(JSON 글자)를 돌려준다. 실패하면 null을 돌려준다
