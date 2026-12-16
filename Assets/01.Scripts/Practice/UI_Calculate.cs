@@ -1,4 +1,4 @@
-using System.Collections;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -35,32 +35,45 @@ public class UI_Calculate : MonoBehaviour
         _divButton.onClick.AddListener(() => OnOperationButtonClick(OperationType.Div));
     }
 
-    private void OnOperationButtonClick(OperationType type)
+    // 버튼이 부르는 메서드라 async void로 둔다
+    private async void OnOperationButtonClick(OperationType type)
     {
-        // 입력칸의 글자를 정수로 바꾼다
         int number1 = int.Parse(_number1Input.text);
         int number2 = int.Parse(_number2Input.text);
 
-        StartCoroutine(GetCalculate(number1, number2, type));
+        // 1. 계산 결과를 서버에서 받아 온다. 기다렸다가 돌려받으므로 UI 코드와 나눌 수 있다
+        string result = await GetCalculateAsync(number1, number2, type);
+
+        // 받지 못했으면 실패했다고 보여 주고 끝낸다
+        if (result == null)
+        {
+            _resultText.text = "계산하지 못했습니다";
+            return;
+        }
+
+        // 2. 받은 결과를 화면에 넣는다
+        _resultText.text = result;
     }
 
-    private IEnumerator GetCalculate(int number1, int number2, OperationType type)
+    // 서버에 두 수를 보내고, 받은 계산 결과(JSON 글자)를 돌려준다. 실패하면 null을 돌려준다
+    private async Task<string> GetCalculateAsync(int number1, int number2, OperationType type)
     {
         // Add → add처럼 연산 이름을 경로로, 두 수를 쿼리 매개변수로 붙인다
         string url = $"{_url}/{type.ToString().ToLower()}?number1={number1}&number2={number2}";
 
-        // 주소로 GET 요청을 만들고, 응답이 올 때까지 기다린다
+        // 주소로 보낼 요청을 만든다
         using UnityWebRequest request = UnityWebRequest.Get(url);
-        yield return request.SendWebRequest();
 
-        // 실패했으면 상태 코드와 서버가 보낸 본문을 남기고 끝낸다
+        // 요청을 보내고 응답을 기다린다. SendWebRequest()는 진행 중인 작업을 돌려준다
+        await request.SendWebRequest();
+
+        // 실패했으면 이유를 남기고 null을 돌려준다
         if (request.result != UnityWebRequest.Result.Success)
         {
-            Debug.LogError($"계산하지 못했습니다: {request.responseCode}, {request.downloadHandler.text}");
-            yield break;
+            Debug.LogError($"계산하지 못했습니다: {request.result}, {request.error}");
+            return null;
         }
 
-        // 받은 계산 결과를 화면의 글자에 넣는다
-        _resultText.text = request.downloadHandler.text;
+        return request.downloadHandler.text;
     }
 }
