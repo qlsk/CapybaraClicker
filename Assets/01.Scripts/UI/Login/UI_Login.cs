@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,9 @@ public class UI_Login : MonoBehaviour
 
     // 비동기 씬 불러오기는 진행률 0.9에서 활성화를 기다리므로 이 값을 100%로 본다.
     private const float LoadCompleteProgress = 0.9f;
+
+    // 진행 데이터를 끝내 불러오지 못했을 때 종료 안내를 보여 주는 시간(초).
+    private const float QuitNoticeSeconds = 3f;
 
     // 로그인부터 GameScene 불러오기까지 진행 중인지 여부. 그동안 다른 입력을 막는다.
     private bool _isLoading;
@@ -130,20 +134,23 @@ public class UI_Login : MonoBehaviour
         _messageText.text = message;
         Debug.Log(message);
 
+        // 진행 데이터를 불러온다. 실패하면 매니저가 정해진 횟수만큼 다시 시도한다.
         try
         {
             await PlayerDataManager.Instance.LoadAsync();
         }
         catch (InvalidOperationException exception)
         {
-            Debug.LogWarning(exception.Message);
-            _isLoading = false;
-            _emailInput.interactable = true;
-            _passwordInput.interactable = true;
-            _loginButton.interactable = true;
-            _messageText.text = "진행 데이터를 불러오지 못했습니다.";
+            // 재시도까지 모두 실패하면 입력을 막은 채 종료를 안내하고, 잠시 뒤 게임을 끝낸다.
+            Debug.LogError(exception.Message);
+            if (this == null) return;
+            _messageText.text = "서버에 연결할 수 없어 게임을 종료합니다.";
+            await UniTask.Delay(TimeSpan.FromSeconds(QuitNoticeSeconds));
+            QuitGame();
             return;
         }
+
+        if (this == null) return;
 
         StartCoroutine(LoadGameSceneRoutine());
     }
@@ -165,6 +172,16 @@ public class UI_Login : MonoBehaviour
             _progressText.text = $"{Mathf.RoundToInt(progress * 100f)}%";
             yield return null;
         }
+    }
+
+    private void QuitGame()
+    {
+        // 에디터에서는 Play를 멈추고, 빌드에서는 앱을 끝낸다.
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 
     private string GetFailMessage(AuthFailReason? failReason)
