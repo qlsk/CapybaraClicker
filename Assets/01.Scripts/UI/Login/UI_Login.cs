@@ -23,7 +23,7 @@ public class UI_Login : MonoBehaviour
     // 비동기 씬 불러오기는 진행률 0.9에서 활성화를 기다리므로 이 값을 100%로 본다.
     private const float LoadCompleteProgress = 0.9f;
 
-    // GameScene을 불러오는 중인지 여부. 두 번 불러오지 않게 막는다.
+    // 로그인부터 GameScene 불러오기까지 진행 중인지 여부. 그동안 다른 입력을 막는다.
     private bool _isLoading;
 
     // 가입과 로그인을 한 번에 처리하는 유스케이스.
@@ -103,15 +103,23 @@ public class UI_Login : MonoBehaviour
             return;
         }
 
+        // 진행 중으로 표시하고 두 칸과 로그인 버튼을 막아, 로그인과 데이터 불러오기 동안 다른 입력을 받지 않는다.
+        _isLoading = true;
+        _emailInput.interactable = false;
+        _passwordInput.interactable = false;
+        _loginButton.interactable = false;
+
         // 두 칸의 글자를 유스케이스에 넘겨 가입이나 로그인을 한다.
         AuthResult result = await _logInOrRegisterUseCase.Execute(_emailInput.text, _passwordInput.text);
 
         if (this == null) return;
 
-        // 실패하면 이유를 안내 글에 보여 준다.
+        // 실패하면 입력을 다시 풀고 이유를 안내 글에 보여 준다.
         if (!result.IsSuccess)
         {
             _isLoading = false;
+            _emailInput.interactable = true;
+            _passwordInput.interactable = true;
             _loginButton.interactable = true;
             _messageText.text = GetFailMessage(result.FailReason);
             return;
@@ -130,6 +138,8 @@ public class UI_Login : MonoBehaviour
         {
             Debug.LogWarning(exception.Message);
             _isLoading = false;
+            _emailInput.interactable = true;
+            _passwordInput.interactable = true;
             _loginButton.interactable = true;
             _messageText.text = "진행 데이터를 불러오지 못했습니다.";
             return;
@@ -140,10 +150,6 @@ public class UI_Login : MonoBehaviour
 
     private IEnumerator LoadGameSceneRoutine()
     {
-        // 불러오는 중으로 표시해 다시 누름을 막는다.
-        _isLoading = true;
-        _loginButton.interactable = false;
-
         // 로그인 패널을 끄고 로딩 패널을 켠다.
         _loginPanel.SetActive(false);
         _loadingPanel.SetActive(true);
