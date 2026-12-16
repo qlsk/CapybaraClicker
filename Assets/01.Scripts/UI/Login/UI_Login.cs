@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -121,7 +122,19 @@ public class UI_Login : MonoBehaviour
         _messageText.text = message;
         Debug.Log(message);
 
-        // 로딩 화면을 보이며 GameScene을 불러온다.
+        try
+        {
+            await PlayerDataManager.Instance.LoadAsync();
+        }
+        catch (InvalidOperationException exception)
+        {
+            Debug.LogWarning(exception.Message);
+            _isLoading = false;
+            _loginButton.interactable = true;
+            _messageText.text = "진행 데이터를 불러오지 못했습니다.";
+            return;
+        }
+
         StartCoroutine(LoadGameSceneRoutine());
     }
 

@@ -49,7 +49,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         }
         else
         {
-            _repository = new PlayerPrefsUpgradeRepository(email);
+            _repository = PlayerDataManager.Instance.UpgradeRepository;
         }
 
         // 테이블의 줄마다 저장된 레벨로 Upgrade를 불러오고, 이미 있는 종류면 겹친 것으로 적어 둔다.
