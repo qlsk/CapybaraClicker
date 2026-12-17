@@ -12,7 +12,7 @@ public static class ServerApi
 
     // GetAsync("/tables/attendance_reward")
     // GetAsync("/calculate/add?number1=1&number2=2")
-    public static async UniTask<ServerResponse> GetAsync(string path)
+    public static async UniTask<ServerResponse> GetAsync(string path, string token = null)
     {
         // 주소로 GET 요청을 만든다. using이 끝나면 요청이 잡고 있던 메모리를 돌려준다
         using (UnityWebRequest request = UnityWebRequest.Get(BaseUrl + path))
@@ -20,6 +20,11 @@ public static class ServerApi
             // 요청을 보내고 답이 올 때까지 기다린다. 그동안 게임은 멈추지 않는다
             try
             {
+                if (!string.IsNullOrEmpty(token))
+                {
+                    request.SetRequestHeader("Authorization", "Bearer " + token);
+                }
+
                 await request.SendWebRequest();
             }
             catch (UnityWebRequestException exception)
@@ -49,13 +54,18 @@ public static class ServerApi
     }
 
     // JSON 본문을 실어 POST 요청을 보내고, 답이 오면 상태 코드와 본문을 돌려준다
-    public static async UniTask<ServerResponse> PostAsync(string path, string json)
+    public static async UniTask<ServerResponse> PostAsync(string path, string json, string token = null)
     {
         // 셋째 값은 본문이 JSON이라는 표시다
         using (UnityWebRequest request = UnityWebRequest.Post(BaseUrl + path, json, "application/json"))
         {
             try
             {
+                if (!string.IsNullOrEmpty(token))
+                {
+                    request.SetRequestHeader("Authorization", "Bearer " + token);
+                }
+
                 await request.SendWebRequest();
             }
             catch (UnityWebRequestException exception)
