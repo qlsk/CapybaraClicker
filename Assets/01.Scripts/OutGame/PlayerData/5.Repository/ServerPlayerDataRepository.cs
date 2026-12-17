@@ -8,10 +8,16 @@ public class ServerPlayerDataRepository : ICurrencyRepository, IUpgradeRepositor
 {
     private PlayerData _data = new PlayerData();
 
+    private string _token;
+    public ServerPlayerDataRepository(string token)
+    {
+        _token = token;
+    }
+
     public async UniTask LoadAsync()
     {
         // 서버에 저장한 진행 데이터를 읽는다.
-        ServerResponse response = await ServerApi.GetAsync("/player");
+        ServerResponse response = await ServerApi.GetAsync("/player", _token);
 
         // 불러오기에 실패하면 게임을 시작하지 않는다.
         if (!response.IsSuccess)
@@ -25,7 +31,7 @@ public class ServerPlayerDataRepository : ICurrencyRepository, IUpgradeRepositor
     public async UniTask SendAsync()
     {
         string json = JsonConvert.SerializeObject(_data);
-        ServerResponse response = await ServerApi.PostAsync("/player", json);
+        ServerResponse response = await ServerApi.PostAsync("/player", json, _token);
         if (!response.IsSuccess)
         {
             Debug.LogWarning($"진행 데이터를 저장하지 못했습니다. ({response.StatusCode})");

@@ -28,7 +28,7 @@ public class PlayerDataManager : SingletonBehaviour<PlayerDataManager>
             try
             {
                 // 데이터를 모두 읽은 뒤 두 매니저에 같은 저장소를 넘긴다.
-                ServerPlayerDataRepository repository = new ServerPlayerDataRepository();
+                ServerPlayerDataRepository repository = new ServerPlayerDataRepository(AccountManager.Instance.AccessToken);
                 await repository.LoadAsync();
                 _repository = repository;
                 return;
