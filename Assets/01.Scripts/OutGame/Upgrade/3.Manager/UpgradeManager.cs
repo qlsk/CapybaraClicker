@@ -31,10 +31,17 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
 
     protected override void OnAwake()
     {
-        // 테이블이 연결되지 않았으면 만들 수 없다.
-        if (_specTable == null)
+        // 로그인 때 서버에서 받은 기획 값 표를 쓰고, 받지 못했으면 SO 표를 쓴다.
+        IReadOnlyList<UpgradeSpec> specs = UpgradeSpecLoader.Specs;
+        if (specs == null)
         {
-            throw new InvalidOperationException($"{nameof(UpgradeManager)}에 업그레이드 테이블이 연결되지 않았습니다.");
+            // SO 표도 연결되지 않았으면 만들 수 없다.
+            if (_specTable == null)
+            {
+                throw new InvalidOperationException($"{nameof(UpgradeManager)}에 업그레이드 테이블이 연결되지 않았고 서버에서 받은 표도 없습니다.");
+            }
+
+            specs = _specTable.Specs;
         }
 
         // 로그인한 이메일을 가져온다. LoginScene을 거치지 않았으면 AccountManager가 없다.
@@ -55,7 +62,7 @@ public class UpgradeManager : SingletonBehaviour<UpgradeManager>
         // 테이블의 줄마다 저장된 레벨로 Upgrade를 불러오고, 이미 있는 종류면 겹친 것으로 적어 둔다.
         // 저장소가 없으면 씬이 바뀌기 전까지 읽혀도 되게 레벨 0으로 만든다.
         List<UpgradeType> duplicated = new List<UpgradeType>();
-        foreach (UpgradeSpec spec in _specTable.Specs)
+        foreach (UpgradeSpec spec in specs)
         {
             if (_upgrades.ContainsKey(spec.Type))
             {

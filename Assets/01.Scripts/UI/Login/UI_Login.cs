@@ -150,6 +150,9 @@ public class UI_Login : MonoBehaviour
             return;
         }
 
+        // 업그레이드 기획 값 표를 서버에서 받아 둔다. 받지 못하면 GameScene에서 SO 표를 쓴다.
+        await UpgradeSpecLoader.LoadAsync();
+
         if (this == null) return;
 
         StartCoroutine(LoadGameSceneRoutine());
