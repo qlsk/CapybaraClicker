@@ -5,17 +5,12 @@ using UnityEngine.UI;
 // 공지 상세 창. 고른 공지의 태그와 제목, 내용을 보여 주고, 목록 버튼은 상세 창만, 닫기 버튼은 공지 창까지 닫는다.
 public class UI_NoticeDetailPopup : MonoBehaviour
 {
-    [SerializeField] private Image _tagImage;
-    [SerializeField] private TextMeshProUGUI _tagLabel;
+    [SerializeField] private UI_NoticeTag _tag;
     [SerializeField] private TextMeshProUGUI _subjectText;
     [SerializeField] private TextMeshProUGUI _bodyText;
     [SerializeField] private Button _listButton;
     [SerializeField] private Button _closeButton;
     [SerializeField] private GameObject _listPopup;
-
-    [SerializeField] private Sprite _noticeTagSprite;
-    [SerializeField] private Sprite _eventTagSprite;
-    [SerializeField] private Sprite _updateTagSprite;
 
     private void Awake()
     {
@@ -26,24 +21,8 @@ public class UI_NoticeDetailPopup : MonoBehaviour
 
     public void Open(Notice notice)
     {
-        // 종류에 맞는 태그 그림과 글자를 고른다.
-        switch (notice.Type)
-        {
-            case NoticeType.Event:
-                _tagImage.sprite = _eventTagSprite;
-                _tagLabel.text = "이벤트";
-                break;
-            case NoticeType.Update:
-                _tagImage.sprite = _updateTagSprite;
-                _tagLabel.text = "업데이트";
-                break;
-            default:
-                _tagImage.sprite = _noticeTagSprite;
-                _tagLabel.text = "공지";
-                break;
-        }
-
-        // 제목과 내용을 쓰고 창을 켠다.
+        // 종류 태그와 제목, 내용을 그리고 창을 켠다.
+        _tag.Set(notice.Type);
         _subjectText.text = notice.Title;
         _bodyText.text = notice.Description;
         gameObject.SetActive(true);

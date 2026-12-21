@@ -509,13 +509,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_NoticeItem
   _button: {fileID: 5172553757406788026}
-  _tagImage: {fileID: 1769969711181386969}
-  _typeText: {fileID: 6830609933288264430}
+  _tag: {fileID: 3741820459046133039}
   _titleText: {fileID: 6182476449907137860}
   _descriptionText: {fileID: 8341757085769814352}
-  _noticeTagSprite: {fileID: 21300000, guid: aff9d3c7f2d04bbab60332acb9f006b7, type: 3}
-  _eventTagSprite: {fileID: 21300000, guid: b2145d8245644b6da98278d9e6f2a887, type: 3}
-  _updateTagSprite: {fileID: 21300000, guid: 3028b33b9ec14189a1765145b21498a5, type: 3}
 --- !u!1 &7876302913316357279
 GameObject:
   m_ObjectHideFlags: 0
@@ -527,6 +523,7 @@ GameObject:
   - component: {fileID: 7462864913729892895}
   - component: {fileID: 3167690257794369425}
   - component: {fileID: 1769969711181386969}
+  - component: {fileID: 3741820459046133039}
   m_Layer: 5
   m_Name: Tag
   m_TagString: Untagged
@@ -592,6 +589,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3741820459046133039
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7876302913316357279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad0e1d226975a99478dcd3866e079d55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_NoticeTag
+  _image: {fileID: 1769969711181386969}
+  _label: {fileID: 6830609933288264430}
+  _noticeSprite: {fileID: 21300000, guid: aff9d3c7f2d04bbab60332acb9f006b7, type: 3}
+  _eventSprite: {fileID: 21300000, guid: b2145d8245644b6da98278d9e6f2a887, type: 3}
+  _updateSprite: {fileID: 21300000, guid: 3028b33b9ec14189a1765145b21498a5, type: 3}
 --- !u!1 &8409926974601352835
 GameObject:
   m_ObjectHideFlags: 0
