@@ -363,6 +363,7 @@ GameObject:
   - component: {fileID: 6363419541631180454}
   - component: {fileID: 1345526053133091565}
   - component: {fileID: 2496893220633724027}
+  - component: {fileID: 2312068310446868747}
   m_Layer: 5
   m_Name: UI_NoticeDetailPopup
   m_TagString: Untagged
@@ -428,6 +429,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2312068310446868747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1636620244383380234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c9468f3f3fa19f45b404d100a9ebb4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_NoticeDetailPopup
+  _tagImage: {fileID: 2228283331151950130}
+  _tagLabel: {fileID: 9034636031965095187}
+  _subjectText: {fileID: 5720541459329917365}
+  _bodyText: {fileID: 2036703747627026875}
+  _listButton: {fileID: 807224527055634364}
+  _closeButton: {fileID: 5168368370810567676}
+  _listPopup: {fileID: 0}
+  _noticeTagSprite: {fileID: 21300000, guid: aff9d3c7f2d04bbab60332acb9f006b7, type: 3}
+  _eventTagSprite: {fileID: 21300000, guid: b2145d8245644b6da98278d9e6f2a887, type: 3}
+  _updateTagSprite: {fileID: 21300000, guid: 3028b33b9ec14189a1765145b21498a5, type: 3}
 --- !u!1 &1664275038877837392
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,7 @@ public class UI_NoticePopup : MonoBehaviour
     [SerializeField] private Transform _content;
     [SerializeField] private UI_NoticeItem _itemPrefab;
     [SerializeField] private GameObject _errorText;
+    [SerializeField] private UI_NoticeDetailPopup _detailPopup;
 
     private void Awake()
     {
@@ -39,11 +40,12 @@ public class UI_NoticePopup : MonoBehaviour
         // 이전에 만든 줄을 모두 지운다.
         foreach (Transform child in _content) Destroy(child.gameObject);
 
-        // 공지마다 한 줄씩 만들어 채운다.
+        // 공지마다 한 줄씩 만들어 채우고, 누르면 상세 창을 열도록 연결한다.
         foreach (Notice notice in NoticeManager.Instance.Notices)
         {
             UI_NoticeItem item = Instantiate(_itemPrefab, _content);
             item.Set(notice);
+            item.OnClicked += _detailPopup.Open;
         }
 
         // 불러오기에 실패했으면 안내 문구를 켠다.

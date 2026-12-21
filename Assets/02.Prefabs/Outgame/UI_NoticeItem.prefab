@@ -508,6 +508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0a84c04f16bb9c4b8fb4f8803bf7084, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_NoticeItem
+  _button: {fileID: 5172553757406788026}
   _tagImage: {fileID: 1769969711181386969}
   _typeText: {fileID: 6830609933288264430}
   _titleText: {fileID: 6182476449907137860}
