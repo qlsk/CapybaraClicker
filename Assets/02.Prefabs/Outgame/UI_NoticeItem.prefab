@@ -363,6 +363,7 @@ GameObject:
   - component: {fileID: 463156739005706195}
   - component: {fileID: 1843777544579105656}
   - component: {fileID: 5172553757406788026}
+  - component: {fileID: 9178722299085536552}
   m_Layer: 5
   m_Name: UI_NoticeItem
   m_TagString: Untagged
@@ -495,6 +496,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9178722299085536552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6030693859307149213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0a84c04f16bb9c4b8fb4f8803bf7084, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI_NoticeItem
+  _tagImage: {fileID: 1769969711181386969}
+  _typeText: {fileID: 6830609933288264430}
+  _titleText: {fileID: 6182476449907137860}
+  _descriptionText: {fileID: 8341757085769814352}
+  _noticeTagSprite: {fileID: 21300000, guid: aff9d3c7f2d04bbab60332acb9f006b7, type: 3}
+  _eventTagSprite: {fileID: 21300000, guid: b2145d8245644b6da98278d9e6f2a887, type: 3}
+  _updateTagSprite: {fileID: 21300000, guid: 3028b33b9ec14189a1765145b21498a5, type: 3}
 --- !u!1 &7876302913316357279
 GameObject:
   m_ObjectHideFlags: 0

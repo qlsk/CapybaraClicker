@@ -586,6 +586,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_NoticePopup
   _closeButton: {fileID: 6717831884662312017}
+  _content: {fileID: 6728880169362636322}
+  _itemPrefab: {fileID: 9178722299085536552, guid: e48c0f1b44af7dd3508f6eac3cdfdde6, type: 3}
+  _errorText: {fileID: 5542444297836559308}
 --- !u!1 &5215524488698873478
 GameObject:
   m_ObjectHideFlags: 0
